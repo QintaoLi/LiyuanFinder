@@ -1,0 +1,8 @@
+{
+  "data_label": "模拟查询参数",
+  "data_mode": "test",
+  "query": "粤海校区图书馆黑色手机",
+  "item_type": "found",
+  "fuzzy": true,
+  "limit": 20
+}

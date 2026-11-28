@@ -1,0 +1,31 @@
+# 荔园寻物通 systemd 服务
+# 安装：sudo cp liyuan-finder.service /etc/systemd/system/
+# 启动：sudo systemctl daemon-reload && sudo systemctl enable --now liyuan-finder
+#
+# 说明：环境变量通过 /home/ubuntu/liyuan-finder/.env 由应用内 python-dotenv 加载，
+# 也可改用 EnvironmentFile 指向 .env（需去掉 export 前缀）。
+
+[Unit]
+Description=LiyuanFinder campus lost-and-found Streamlit app
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/liyuan-finder
+# 使用项目虚拟环境中的 streamlit；若用系统 Python 请改为对应解释器路径
+ExecStart=/home/ubuntu/liyuan-finder/.venv/bin/streamlit run app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+Restart=on-failure
+RestartSec=5
+# 内存与进程治理（2核2GB 服务器）
+Environment=PYTHONUNBUFFERED=1
+# 关闭 Streamlit 使用统计
+Environment=STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+# 如不使用 .env 加载，可在此显式注入（二选一，勿重复）：
+# EnvironmentFile=/home/ubuntu/liyuan-finder/.env
+# Environment=DEEPSEEK_API_KEY=...
+# Environment=APP_ACCESS_PASSWORD=...
+
+[Install]
+WantedBy=multi-user.target

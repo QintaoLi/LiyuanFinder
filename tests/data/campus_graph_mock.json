@@ -1,0 +1,31 @@
+{
+  "data_label": "校园空间图的最小模拟样例（仅用于单元测试，非深圳大学真实数据）",
+  "graph_kind": "simulated",
+  "version": "1.0",
+  "updated_at": "2026-11-28",
+  "is_undirected": true,
+  "lambda_default": 300,
+  "node_count": 5,
+  "edge_count": 4,
+  "verified_edge_count": 0,
+  "simulation_notice": "本文件是人工构造的模拟图：节点名以「模拟」开头，距离为 100/200/400 的整数，仅用于验证 Dijkstra 与 exp(-d/lambda) 的数值正确性。严禁用于任何真实匹配，也不得与 knowledge/campus_graph.json 混用。",
+  "topology_basis": "模拟：东门—图书馆—食堂—体育馆 的链式布局，另加图书馆—体育馆 的一条长边，用于验证最短路会绕行更短的中间节点。",
+  "distance_policy": "全部为模拟值，distance_verified 恒为 false。",
+  "cross_campus_note": "模拟图中不存在第二个校区。",
+  "sources": [
+    {"name": "无（人工构造的测试数据）", "url": "", "accessed": "2026-11-28"}
+  ],
+  "nodes": [
+    {"name": "模拟·东门", "campus": "模拟校区", "zone": "出入口", "building_id": "MOCK-01", "aliases": ["模拟东门"], "position_verified": false},
+    {"name": "模拟·图书馆", "campus": "模拟校区", "zone": "学习区", "building_id": "MOCK-02", "aliases": ["模拟图书馆", "模拟馆"], "position_verified": false},
+    {"name": "模拟·食堂", "campus": "模拟校区", "zone": "生活区", "building_id": "MOCK-03", "aliases": ["模拟食堂"], "position_verified": false},
+    {"name": "模拟·体育馆", "campus": "模拟校区", "zone": "运动区", "building_id": "MOCK-04", "aliases": ["模拟体育馆"], "position_verified": false},
+    {"name": "模拟·孤岛", "campus": "模拟校区", "zone": "未连通区", "building_id": "MOCK-05", "aliases": [], "position_verified": false, "isolated": true, "isolated_reason": "模拟一个与主图不连通的节点，用于测试不可达分支"}
+  ],
+  "edges": [
+    {"campus": "模拟校区", "a": "模拟·东门", "b": "模拟·图书馆", "distance_m": 100, "distance_verified": false, "distance_basis": "模拟值", "source_note": "人工构造"},
+    {"campus": "模拟校区", "a": "模拟·图书馆", "b": "模拟·食堂", "distance_m": 200, "distance_verified": false, "distance_basis": "模拟值", "source_note": "人工构造"},
+    {"campus": "模拟校区", "a": "模拟·食堂", "b": "模拟·体育馆", "distance_m": 100, "distance_verified": false, "distance_basis": "模拟值", "source_note": "人工构造"},
+    {"campus": "模拟校区", "a": "模拟·图书馆", "b": "模拟·体育馆", "distance_m": 400, "distance_verified": false, "distance_basis": "模拟值", "source_note": "人工构造的长边，最短路应绕行食堂（300m）"}
+  ]
+}

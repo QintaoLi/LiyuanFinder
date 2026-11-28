@@ -1,0 +1,125 @@
+{
+  "ground_truth": [
+    {
+      "lost_id": "L000001",
+      "found_id": "F000001"
+    },
+    {
+      "lost_id": "L000002",
+      "found_id": "F000002"
+    },
+    {
+      "lost_id": "L000003",
+      "found_id": "F000003"
+    },
+    {
+      "lost_id": "L000004",
+      "found_id": "F000004"
+    },
+    {
+      "lost_id": "L000005",
+      "found_id": "F000005"
+    },
+    {
+      "lost_id": "L000006",
+      "found_id": "F000006"
+    },
+    {
+      "lost_id": "L000007",
+      "found_id": "F000007"
+    },
+    {
+      "lost_id": "L000008",
+      "found_id": "F000008"
+    },
+    {
+      "lost_id": "L000009",
+      "found_id": "F000009"
+    },
+    {
+      "lost_id": "L000010",
+      "found_id": "F000010"
+    },
+    {
+      "lost_id": "L000011",
+      "found_id": "F000011"
+    },
+    {
+      "lost_id": "L000012",
+      "found_id": "F000012"
+    },
+    {
+      "lost_id": "L000013",
+      "found_id": "F000013"
+    },
+    {
+      "lost_id": "L000014",
+      "found_id": "F000014"
+    },
+    {
+      "lost_id": "L000015",
+      "found_id": "F000015"
+    },
+    {
+      "lost_id": "L000016",
+      "found_id": "F000016"
+    },
+    {
+      "lost_id": "L000017",
+      "found_id": "F000017"
+    },
+    {
+      "lost_id": "L000018",
+      "found_id": "F000018"
+    },
+    {
+      "lost_id": "L000019",
+      "found_id": "F000019"
+    },
+    {
+      "lost_id": "L000020",
+      "found_id": "F000020"
+    },
+    {
+      "lost_id": "L000021",
+      "found_id": "F000021"
+    },
+    {
+      "lost_id": "L000022",
+      "found_id": "F000022"
+    },
+    {
+      "lost_id": "L000023",
+      "found_id": "F000023"
+    },
+    {
+      "lost_id": "L000024",
+      "found_id": "F000024"
+    },
+    {
+      "lost_id": "L000025",
+      "found_id": "F000025"
+    },
+    {
+      "lost_id": "L000026",
+      "found_id": "F000026"
+    },
+    {
+      "lost_id": "L000027",
+      "found_id": "F000027"
+    },
+    {
+      "lost_id": "L000028",
+      "found_id": "F000028"
+    },
+    {
+      "lost_id": "L000029",
+      "found_id": "F000029"
+    },
+    {
+      "lost_id": "L000030",
+      "found_id": "F000030"
+    }
+  ],
+  "note": "lost_id 与 found_id 的正确对应关系，用于评估匹配算法"
+}

@@ -1,0 +1,40 @@
+{
+  "model": "BAAI/bge-small-zh-v1.5",
+  "method": "embedding",
+  "embedding_available": true,
+  "cosine_low": 0.45,
+  "cosine_high": 1.0,
+  "generated_at": "2026-11-27T12:03:53.905113",
+  "results": [
+    {
+      "text_a": "苹果无线耳机",
+      "text_b": "AirPods蓝牙耳机",
+      "similarity": 0.606101,
+      "note": "同义（品牌别名 + 品类同义）"
+    },
+    {
+      "text_a": "校园卡",
+      "text_b": "学生一卡通",
+      "similarity": 0.508116,
+      "note": "同义（同一物品的不同叫法）"
+    },
+    {
+      "text_a": "黑色双肩背包",
+      "text_b": "深色书包",
+      "similarity": 0.355143,
+      "note": "相关（同类物品 + 颜色相近）"
+    },
+    {
+      "text_a": "白色耳机",
+      "text_b": "白色水杯",
+      "similarity": 0.177021,
+      "note": "不同物品（仅颜色相同）"
+    },
+    {
+      "text_a": "",
+      "text_b": "缺失描述",
+      "similarity": 0.0,
+      "note": "缺失描述（空文本）"
+    }
+  ]
+}

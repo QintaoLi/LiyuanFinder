@@ -1,0 +1,61 @@
+{
+  "data_label": "模拟数据-非真实师生信息-禁止用于真实认领",
+  "lost": [
+    {
+      "data_mode": "test",
+      "confirm": true,
+      "text": "2026年11月25日14:30在粤海校区图书馆丢失一部黑色iPhone手机，带有透明保护壳。",
+      "contact_alias": "模拟失主甲",
+      "verification_features": [
+        {"question": "保护壳内侧刻着哪两个模拟字母？", "answer": "LY"}
+      ]
+    },
+    {
+      "data_mode": "test",
+      "confirm": true,
+      "text": "2026年11月24日18:30在丽湖校区食堂丢失一个蓝色Nike背包，外侧有灰色网袋。",
+      "contact_alias": "模拟失主乙",
+      "verification_features": [
+        {"question": "背包内侧挂着什么模拟挂饰？", "answer": "蓝色星星"}
+      ]
+    },
+    {
+      "data_mode": "test",
+      "confirm": true,
+      "text": "2026年11月20日09:15在粤海校区运动场丢失一个银色保温杯，杯身有蓝色条纹。",
+      "contact_alias": "模拟失主丙",
+      "verification_features": [
+        {"question": "杯底贴着什么模拟图案？", "answer": "圆形小树"}
+      ]
+    }
+  ],
+  "found": [
+    {
+      "data_mode": "test",
+      "confirm": true,
+      "text": "2026年11月25日15:10在粤海校区图书馆拾到一部黑色iPhone手机，带有透明保护壳。",
+      "contact_alias": "模拟拾主甲",
+      "verification_features": [
+        {"question": "保护壳内侧刻着哪两个模拟字母？", "answer": "LY"}
+      ]
+    },
+    {
+      "data_mode": "test",
+      "confirm": true,
+      "text": "2026年11月24日19:00在丽湖校区体育场拾到一个蓝色Nike背包，外侧有灰色网袋。",
+      "contact_alias": "模拟拾主乙",
+      "verification_features": [
+        {"question": "背包内侧挂着什么模拟挂饰？", "answer": "蓝色星星"}
+      ]
+    },
+    {
+      "data_mode": "test",
+      "confirm": true,
+      "text": "2026年11月21日12:00在粤海校区食堂拾到一个红色水杯，杯盖为白色。",
+      "contact_alias": "模拟拾主丙",
+      "verification_features": [
+        {"question": "杯底有什么模拟标记？", "answer": "三角形贴纸"}
+      ]
+    }
+  ]
+}

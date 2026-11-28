@@ -1,0 +1,121 @@
+{
+  "success": true,
+  "status": "completed",
+  "data_mode": "formal",
+  "data_mode_label": "正式登记数据",
+  "generated_at": "2026-11-28T16:02:28+08:00",
+  "totals": {
+    "lost": 2,
+    "found": 3,
+    "all": 5
+  },
+  "category_counts": {
+    "电子产品": 5
+  },
+  "location_counts": {
+    "粤海校区·图书馆二楼": 2,
+    "粤海校区·自习室一楼": 2,
+    "粤海校区·食堂一楼": 1
+  },
+  "campus_counts": {
+    "粤海校区": 5
+  },
+  "hour_counts": {
+    "0": 5,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0
+  },
+  "lost_category_counts": {
+    "电子产品": 2
+  },
+  "lost_campus_counts": {
+    "粤海校区": 2
+  },
+  "lost_location_counts": {
+    "粤海校区·图书馆二楼": 1,
+    "粤海校区·自习室一楼": 1
+  },
+  "lost_period_counts": {
+    "凌晨（00-06）": 2,
+    "上午（06-12）": 0,
+    "下午（12-18）": 0,
+    "晚间（18-24）": 0
+  },
+  "daily_lost_counts": {
+    "2026-11-26": 2
+  },
+  "found_status_counts": {
+    "open": 3
+  },
+  "return_stats": {
+    "found_total": 3,
+    "returned_found_count": 0,
+    "return_rate_percent": 0.0,
+    "lost_total": 2,
+    "lost_recovered_count": 0,
+    "lost_recovery_rate_percent": 0.0,
+    "average_recovery_hours": null,
+    "average_recovery_days": null,
+    "valid_recovery_samples": 0,
+    "missing_recovery_time_count": 0,
+    "basis": "归还率 = 已归还拾物数 ÷ 拾物记录总数"
+  },
+  "match_stats": {
+    "notification_count": 2,
+    "high_score_threshold": 85,
+    "high_score_count": 2,
+    "pending_review_count": 2,
+    "unique_lost_count": 2,
+    "unique_found_count": 2,
+    "note": "候选匹配通知与分数不代表物品归属已确认，最终须人工核验。"
+  },
+  "data_quality": {
+    "missing_event_time": 0,
+    "missing_recovery_time": 0
+  },
+  "suggestions": [
+    "失物相对集中在「电子产品」类（2 条，占失物记录 100.0%），建议在该类物品常见使用区域设置保管提示和登记二维码。",
+    "失物地点分布较分散且样本量小，暂不判断高发地点，建议继续积累登记数据。",
+    "失物相对高发时段为「凌晨（00-06）」（2 条），可在该时段通过广播、公众号或现场提示加强宣传。",
+    "当前拾物归还率为 0.00%，处于较低水平，建议缩短匹配通知的核查周期并明确认领指引。",
+    "归还时间数据不足：建议工作人员在确认交接时补充 `returned_at` 或更新的 `updated_at`，以便后续计算平均找回时间。",
+    "已有 2 条高分候选匹配（≥85 分）等待人工核查，建议优先处理，但不得仅凭分数确认归属。"
+  ],
+  "limitations": [
+    "本报告仅基于当前系统已登记的记录，不代表深圳大学全校真实情况。",
+    "失物样本仅 2 条，类别、地点和时段分布可能不稳定。",
+    "尚无已归还拾物记录，归还率为 0%，但不代表真实归还能力。",
+    "匹配通知和辅助验证分数只用于候选排序，均不代表物品归属已确认。"
+  ],
+  "chart_path": "reports/integration_test_formal.png",
+  "chart_paths": {
+    "categories": "reports/integration_test_formal_categories.png",
+    "locations": "reports/integration_test_formal_locations.png",
+    "daily": "reports/integration_test_formal_daily.png",
+    "returns": "reports/integration_test_formal_returns.png",
+    "campuses": "reports/integration_test_formal_campuses.png"
+  },
+  "markdown_path": "reports/integration_test_formal.md",
+  "note": "统计基于当前本地数据；测试模式仅包含明确标注的模拟数据，不代表深圳大学真实情况。"
+}

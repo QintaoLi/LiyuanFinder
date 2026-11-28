@@ -1,0 +1,86 @@
+[
+  {
+    "id": "F900001",
+    "type": "found",
+    "status": "open",
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "黑色",
+    "brand": "iPhone",
+    "location": {
+      "campus": "粤海校区",
+      "zone": "图书馆区",
+      "place": "图书馆",
+      "floor": ""
+    },
+    "event_time": "2026-11-25T15:10:00+08:00",
+    "description": "黑色iPhone手机，带透明保护壳。",
+    "image_path": "",
+    "data_label": "模拟数据-非真实师生信息-禁止用于真实认领",
+    "created_at": "2026-11-27T10:00:00+08:00",
+    "updated_at": "2026-11-27T10:00:00+08:00"
+  },
+  {
+    "id": "F900002",
+    "type": "found",
+    "status": "open",
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "深蓝色",
+    "brand": "iPhone",
+    "location": {
+      "campus": "粤海校区",
+      "zone": "图书馆区",
+      "place": "图书馆",
+      "floor": ""
+    },
+    "event_time": "2026-11-25T15:20:00+08:00",
+    "description": "深蓝色iPhone手机，带透明保护壳。",
+    "image_path": "",
+    "data_label": "模拟数据-非真实师生信息-禁止用于真实认领",
+    "created_at": "2026-11-27T10:00:00+08:00",
+    "updated_at": "2026-11-27T10:00:00+08:00"
+  },
+  {
+    "id": "F900003",
+    "type": "found",
+    "status": "open",
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "黑色",
+    "brand": "iPhone",
+    "location": {
+      "campus": "粤海校区",
+      "zone": "图书馆区",
+      "place": "图书馆",
+      "floor": ""
+    },
+    "event_time": "2026-11-25T15:40:00+08:00",
+    "description": "黑色iPhone手机，无保护壳，背面有贴纸。",
+    "image_path": "",
+    "data_label": "模拟数据-非真实师生信息-禁止用于真实认领",
+    "created_at": "2026-11-27T10:00:00+08:00",
+    "updated_at": "2026-11-27T10:00:00+08:00"
+  },
+  {
+    "id": "F900004",
+    "type": "found",
+    "status": "open",
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "白色",
+    "brand": "小米",
+    "location": {
+      "campus": "粤海校区",
+      "zone": "图书馆区",
+      "place": "食堂",
+      "floor": ""
+    },
+    "event_time": "2026-11-25T12:00:00+08:00",
+    "description": "白色小米手机。",
+    "image_path": "",
+    "data_label": "模拟数据-非真实师生信息-禁止用于真实认领",
+    "created_at": "2026-11-27T10:00:00+08:00",
+    "updated_at": "2026-11-27T10:00:00+08:00"
+  }
+]

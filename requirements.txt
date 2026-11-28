@@ -1,0 +1,16 @@
+# 荔园寻物通 —— Ubuntu 22.04 / Python 3.10 生产部署依赖
+# 已移除本地大模型依赖（torch / sentence-transformers / transformers）：
+# 文本语义与图片理解改由 DeepSeek API 承担，本地保留确定性匹配算法。
+
+# 网页框架
+streamlit>=1.40,<2.0
+
+# 图表与图片
+matplotlib>=3.8,<4.0
+Pillow>=10.0
+
+# DeepSeek API（OpenAI 兼容 SDK）
+openai>=1.30,<2.0
+
+# 环境变量（本地 .env 支持）
+python-dotenv>=1.0
