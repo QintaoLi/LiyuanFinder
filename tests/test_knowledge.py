@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import json
 import unittest
+from datetime import datetime, timedelta, timezone
 
 from scripts.common import (
-    BASE_DIR, data_path, extract_item_info, load_campus_knowledge,
+    BASE_DIR, _extract_datetime, build_draft, data_path, extract_item_info, load_campus_knowledge,
     load_category_knowledge, normalize_floor, resolve_campus, resolve_place,
     resolve_category_text, save_json,
 )
@@ -135,7 +136,7 @@ class ItemSynonymTests(unittest.TestCase):
             ("捡到一个保温杯", "生活用品", "水杯"),
             ("丢了一部苹果手机", "电子产品", "手机"),
             ("捡到一台笔记本电脑", "电子产品", "笔记本电脑"),
-            ("丢了一根数据线", "电子产品", "充电器"),
+            ("丢了一根数据线", "电子产品", "数据线"),
             ("捡到一张饭卡", "证件卡片", "校园卡"),
             ("丢了一张深圳通", "证件卡片", "交通卡"),
             ("捡到一个黑色双肩包", "箱包", "背包"),
@@ -153,6 +154,25 @@ class ItemSynonymTests(unittest.TestCase):
 
     def test_resolve_category_backward_compat(self):
         self.assertEqual(("电子产品", "手机"), resolve_category_text("数码产品", "手机"))
+
+    def test_data_cable_in_user_text_overrides_generic_charger_label(self):
+        draft = build_draft({
+            "text": "在粤海校区致理楼捡到一根黑色编织数据线",
+            "subcategory": "充电器",
+            "event_time": "2026-11-28",
+        })
+        self.assertEqual("数据线", draft["subcategory"])
+
+    def test_relative_and_dot_dates_are_normalized(self):
+        current = datetime(2026, 11, 29, 10, 0, tzinfo=timezone(timedelta(hours=8)))
+        self.assertEqual(
+            "2026-11-28T20:00:00+08:00",
+            _extract_datetime("昨天晚上", current),
+        )
+        self.assertEqual(
+            "2026-11-28T12:00:00+08:00",
+            _extract_datetime("2026.11.28", current),
+        )
         self.assertEqual(("箱包", "背包"), resolve_category_text("服饰箱包", "背包"))
         self.assertEqual(("生活用品", "雨伞"), resolve_category_text("服饰箱包", "雨伞"))
         self.assertEqual(("电子产品", "手机"), resolve_category_text("", "", "一部iphone手机"))

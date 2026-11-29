@@ -290,6 +290,46 @@ class ClaimSecurityTests(SecurityTestBase):
         self.assertNotIn("answer", json.dumps(detail, ensure_ascii=False))
 
 
+class ManualClaimFallbackTests(SecurityTestBase):
+    def setUp(self):
+        super().setUp()
+        self.found_id = register_found(_found(verification_features=[]))["item"]["id"]
+
+    def test_missing_private_features_can_submit_manual_review(self):
+        prepared = verify_claim({"data_mode": "test", "found_item_id": self.found_id})
+        self.assertEqual("manual_verification_required", prepared["status"])
+        self.assertTrue(prepared["can_submit_manual_review"])
+        self.assertTrue(prepared["handover_location"])
+        self.assertEqual([], prepared["questions"])
+
+        submitted = verify_claim({
+            "data_mode": "test", "found_item_id": self.found_id,
+            "manual_review_requested": True, "claimant_alias": "模拟认领人甲", "confirm": True,
+        })
+        self.assertEqual("pending_human_review", submitted["status"])
+        self.assertTrue(submitted["manual_review_only"])
+        self.assertEqual("manual_only", submitted["claim"]["verification_band"])
+        self.assertIsNone(submitted["claim"]["verification_score"])
+        self.assertNotIn("checks", submitted["claim"])
+        self.assertEqual([], load_json(data_path("claims.json", "test"), [])[0]["checks"])
+
+    def test_chinese_hidden_answer_can_be_registered_and_verified(self):
+        feature = [{"question": "杯套里面画的是什么？", "answer": "一片银杏叶"}]
+        registered = register_found(_found(
+            verification_features=feature, duplicate_acknowledged=True,
+        ))
+        found_id = registered["item"]["id"]
+
+        prepared = verify_claim({"data_mode": "test", "found_item_id": found_id})
+        self.assertEqual(["杯套里面画的是什么？"], prepared["questions"])
+        submitted = verify_claim({
+            "data_mode": "test", "found_item_id": found_id,
+            "answers": ["一片银杏叶"], "claimant_alias": "中文答案测试人", "confirm": True,
+        })
+        self.assertEqual("pending_human_review", submitted["status"])
+        self.assertEqual(100.0, submitted["claim"]["verification_score"])
+
+
 class StaffReviewTests(SecurityTestBase):
     def setUp(self):
         super().setUp()

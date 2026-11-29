@@ -329,10 +329,16 @@ def parse_datetime(value: Any) -> datetime | None:
     return parsed.replace(tzinfo=LOCAL_TZ) if parsed.tzinfo is None else parsed
 
 
-def _extract_datetime(text: str) -> str:
-    current = datetime.now(LOCAL_TZ)
+def _extract_datetime(text: str, current: datetime | None = None) -> str:
+    """从绝对日期或“昨天晚上”等相对表述中提取北京时间。"""
+    current = current or datetime.now(LOCAL_TZ)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=LOCAL_TZ)
     day = None
-    date_match = re.search(r"(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})日?", text)
+    date_match = re.search(
+        r"(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?",
+        text,
+    )
     if date_match:
         try:
             day = current.replace(
@@ -343,16 +349,31 @@ def _extract_datetime(text: str) -> str:
         except ValueError as exc:
             raise BusinessError("invalid_datetime", "文本中的日期无效") from exc
     else:
-        for word, offset in (("前天", -2), ("昨天", -1), ("今天", 0)):
-            if word in text:
+        for words, offset in (
+            (("前天", "前晚"), -2),
+            (("昨天", "昨晚", "昨日"), -1),
+            (("今天", "今晚", "今早", "今日"), 0),
+        ):
+            if any(word in text for word in words):
                 day = current + timedelta(days=offset)
                 break
-    time_match = re.search(r"(?<!\d)([01]?\d|2[0-3])[:：点]([0-5]?\d)?", text)
+    time_match = re.search(r"(?<!\d)([01]?\d|2[0-3])\s*[:：点时]\s*([0-5]?\d)?\s*分?", text)
     if not day and not time_match:
         return ""
     day = day or current
-    hour = int(time_match.group(1)) if time_match else 12
-    minute = int(time_match.group(2) or 0) if time_match else 0
+    if time_match:
+        hour = int(time_match.group(1))
+        minute = 30 if "半" in text[time_match.start():time_match.end() + 1] else int(time_match.group(2) or 0)
+        if any(marker in text for marker in ("下午", "傍晚", "晚上", "夜里", "夜间", "昨晚", "今晚")) and hour < 12:
+            hour += 12
+        if "中午" in text and hour < 11:
+            hour += 12
+    else:
+        hour = next((value for markers, value in (
+            (("凌晨",), 2), (("早上", "上午", "今早"), 9), (("中午",), 12),
+            (("下午",), 15), (("傍晚",), 18), (("晚上", "夜里", "夜间", "昨晚", "今晚"), 20),
+        ) if any(marker in text for marker in markers)), 12)
+        minute = 0
     return day.replace(hour=hour, minute=minute, second=0, microsecond=0).isoformat()
 
 
@@ -441,9 +462,13 @@ def extract_item_info(text: str) -> dict[str, Any]:
 def build_draft(payload: dict[str, Any]) -> dict[str, Any]:
     text = str(payload.get("text") or payload.get("description") or payload.get("image_description") or "")
     draft = extract_item_info(text)
+    text_subcategory = draft.get("subcategory", "")
     for field in ("category", "subcategory", "color", "brand", "event_time"):
         if payload.get(field) is not None:
-            draft[field] = str(payload[field]).strip()
+            value = str(payload[field]).strip()
+            if field == "event_time" and value:
+                value = _extract_datetime(value) or value
+            draft[field] = value
     if "location" in payload:
         location = payload["location"]
         if isinstance(location, str):
@@ -466,6 +491,9 @@ def build_draft(payload: dict[str, Any]) -> dict[str, Any]:
     )
     draft["category"] = resolved_category or draft["category"]
     draft["subcategory"] = resolved_subcategory or draft["subcategory"]
+    # 用户原话中明确出现“数据线”时，以确定性关键词为准，避免模型泛化成“充电器”。
+    if text_subcategory == "数据线":
+        draft["category"], draft["subcategory"] = "电子产品", "数据线"
     draft["description"] = str(payload.get("description") or text).strip()
     # DeepSeek 增强：LLM 可用时，用 JSON Output 提取结果填补确定性规则缺失的字段，
     # 绝不覆盖确定性结果（确定性基线更可控，LLM 仅作补充）。

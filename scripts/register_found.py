@@ -95,7 +95,11 @@ def register_found(payload: dict) -> dict:
             "auto_merged": False,
         },
         "verification_policy_warnings": warnings,
-        "message": "拾物已登记。隐藏验证特征不会出现在公开查询中。",
+        "message": (
+            "拾物已登记。隐藏验证特征不会出现在公开查询中。"
+            if features else
+            "拾物已登记。该记录未设置隐藏验证特征，后续认领将转人工审批并在线下交接。"
+        ),
     }
 
 

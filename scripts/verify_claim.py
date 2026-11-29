@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import os
 import re
 from datetime import timedelta
 
@@ -87,10 +88,35 @@ def verify_claim(payload: dict) -> dict:
         )
     if lost_id:
         get_record("lost", lost_id, data_mode)
-    questions = questions_for(found_id, data_mode)
+    handover_location = os.environ.get(
+        "CLAIM_HANDOVER_LOCATION",
+        "校园失物招领服务台（具体地点和时间由工作人员确认）",
+    ).strip()
+    manual_only = False
+    try:
+        questions = questions_for(found_id, data_mode)
+    except BusinessError as exc:
+        if exc.code != "verification_not_available":
+            raise
+        manual_only = True
+        questions = {"questions": []}
     supplied = payload.get("answers")
     stats = attempt_stats(found_id, data_mode)
-    if supplied is None:
+    if manual_only and payload.get("manual_review_requested") is not True:
+        return {
+            "success": True,
+            "status": "manual_verification_required",
+            "questions": [],
+            "can_submit_manual_review": True,
+            "handover_location": handover_location,
+            "attempt_limit": stats["attempt_limit"],
+            "attempts_used": stats["attempts_used"],
+            "remaining_attempts": stats["remaining_attempts"],
+            "message": "该拾物未设置私有验证特征，可提交人工核验申请；物品归属与线下交接由工作人员确认。",
+            "ownership_determination": "not_determined",
+            "detail_visibility": "staff_only",
+        }
+    if supplied is None and not manual_only:
         return {
             "success": True,
             "status": "verification_required",
@@ -102,7 +128,11 @@ def verify_claim(payload: dict) -> dict:
             "ownership_determination": "not_determined",
             "detail_visibility": "staff_only",
         }
-    if isinstance(supplied, dict):
+    if manual_only:
+        if supplied not in (None, [], {}):
+            raise BusinessError("invalid_answers", "该物品没有线上验证问题，请使用人工核验申请")
+        answers = []
+    elif isinstance(supplied, dict):
         answers = [str(supplied.get(question, "")) for question in questions["questions"]]
     elif isinstance(supplied, list) and len(supplied) == len(questions["questions"]):
         answers = [str(answer) for answer in supplied]
@@ -124,7 +154,14 @@ def verify_claim(payload: dict) -> dict:
             "请稍后再试或联系校园失物招领工作人员",
         )
 
-    detail = evaluate(found_id, answers, data_mode)
+    detail = (
+        {
+            "score": None,
+            "band": "manual_only",
+            "checks": [],
+        }
+        if manual_only else evaluate(found_id, answers, data_mode)
+    )
     timestamp = now_iso()
 
     def mutate(current):
@@ -173,8 +210,14 @@ def verify_claim(payload: dict) -> dict:
         "remaining_attempts": max(0, stats["attempt_limit"] - claim["attempt_number"]),
         "detail_visibility": "staff_only",
         "review_required": True,
-        "message": "验证结果仅供工作人员参考；无论分数高低，系统均未认定归属，也不会自动更新归还状态，"
-                   "实际交接必须由拾取者或校园管理人员确认。",
+        "manual_review_only": manual_only,
+        "handover_location": handover_location,
+        "message": (
+            "该申请没有线上私有特征评分，已转人工核验；物品归属和实际交接由工作人员确认。"
+            if manual_only else
+            "验证结果仅供工作人员参考；无论分数高低，系统均未认定归属，也不会自动更新归还状态，"
+            "实际交接必须由拾取者或校园管理人员确认。"
+        ),
     }
 
 

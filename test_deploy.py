@@ -178,9 +178,13 @@ class DeployVerificationTests(unittest.TestCase):
         for py_file in list((BASE_DIR / "scripts").glob("*.py")) + [BASE_DIR / "app.py"]:
             src = py_file.read_text(encoding="utf-8")
             tree = ast.parse(src)
+            unsupported_nodes = (ast.Match,)
+            try_star = getattr(ast, "TryStar", None)
+            if try_star is not None:
+                unsupported_nodes += (try_star,)
             for node in ast.walk(tree):
                 self.assertFalse(
-                    isinstance(node, (ast.Match, ast.TryStar)),
+                    isinstance(node, unsupported_nodes),
                     f"{py_file.name} 使用了 Python 3.10 不兼容语法",
                 )
         # 运行时特性：3.10 支持 | 类型联合（PEP 604），但不用 3.11 的 tomllib 等

@@ -27,9 +27,22 @@ def auto_match(payload: dict) -> dict:
     }
     matches = match_items(match_payload)
     candidates = matches["candidates"]
+    eligible_candidates = [candidate for candidate in candidates if candidate.get("information_sufficient") is True]
+    insufficient_candidates = [candidate for candidate in candidates if candidate.get("information_sufficient") is not True]
     create_notifications = payload.get("create_notifications", True)
-    if not candidates or not create_notifications:
-        return {**matches, "notification_count": 0, "duplicate_count": 0, "notifications": []}
+    if not eligible_candidates or not create_notifications:
+        return {
+            **matches,
+            "notification_count": 0,
+            "duplicate_count": 0,
+            "notifications": [],
+            "notification_eligible_count": len(eligible_candidates),
+            "suppressed_insufficient_count": len(insufficient_candidates),
+            "message": (
+                "候选仍保留在匹配结果中，但证据不足，不生成主动通知。"
+                if candidates and not eligible_candidates else matches.get("message", "")
+            ),
+        }
     require_confirmation(payload)
     source_id = str(payload["item_id"])
 
@@ -37,7 +50,7 @@ def auto_match(payload: dict) -> dict:
         records = ensure_list(current, "notifications.json")
         existing_pairs = {entry.get("pair_key") for entry in records}
         created, duplicates = [], 0
-        for candidate in candidates:
+        for candidate in eligible_candidates:
             target = candidate["item"]
             lost_id = source_id if payload.get("item_type") == "lost" else target["id"]
             found_id = source_id if payload.get("item_type") == "found" else target["id"]
@@ -67,6 +80,8 @@ def auto_match(payload: dict) -> dict:
         "notification_count": len(result["created"]),
         "duplicate_count": result["duplicates"],
         "notifications": result["created"],
+        "notification_eligible_count": len(eligible_candidates),
+        "suppressed_insufficient_count": len(insufficient_candidates),
         "message": "已生成内部待核查通知；未自动发送站外消息，也未认定归属。",
     }
 

@@ -13,11 +13,13 @@
 - llm_available() -> bool
 - extract_item(text, kind) -> dict   结构化提取（JSON Output）
 - describe_image(image_path, prompt) -> str   图片理解
+- chat_with_tools(messages, tools) -> dict   Agent 工具调用单步响应
 - usage() -> dict   用量统计
 """
 from __future__ import annotations
 
 import base64
+import importlib.util
 import json
 import os
 import re
@@ -98,6 +100,17 @@ def llm_available() -> bool:
     return _client() is not None
 
 
+def llm_configured() -> bool:
+    """快速检查助手配置，不导入 SDK、创建 HTTP 客户端或发起网络请求。"""
+    _load_dotenv()
+    api_key = _env("DEEPSEEK_API_KEY")
+    return bool(
+        api_key
+        and not api_key.startswith("your_")
+        and importlib.util.find_spec("openai") is not None
+    )
+
+
 def _model() -> str:
     return _env("LLM_MODEL", DEFAULT_MODEL)
 
@@ -136,8 +149,26 @@ def _strip_pii(text: str) -> str:
     return text
 
 
+def _serialize_tool_calls(message: Any) -> list[dict]:
+    """将 SDK tool_calls 对象转为可持久化、可回传的普通字典。"""
+    calls = []
+    for call in getattr(message, "tool_calls", None) or []:
+        function = getattr(call, "function", None)
+        calls.append({
+            "id": str(getattr(call, "id", "")),
+            "type": str(getattr(call, "type", "function") or "function"),
+            "function": {
+                "name": str(getattr(function, "name", "")),
+                "arguments": str(getattr(function, "arguments", "") or "{}"),
+            },
+        })
+    return calls
+
+
 def _chat(messages: list[dict], *, response_format: dict | None = None,
-          max_tokens: int = MAX_OUTPUT_TOKENS, thinking: bool = False) -> dict:
+          max_tokens: int = MAX_OUTPUT_TOKENS, thinking: bool = False,
+          tools: list[dict] | None = None, tool_choice: str | dict | None = None,
+          parallel_tool_calls: bool | None = None) -> dict:
     """带重试与异常处理的底层调用；返回 message 字典。"""
     client = _client()
     if client is None:
@@ -153,6 +184,11 @@ def _chat(messages: list[dict], *, response_format: dict | None = None,
     }
     if response_format is not None:
         kwargs["response_format"] = response_format
+    if tools is not None:
+        kwargs["tools"] = tools
+        kwargs["tool_choice"] = tool_choice or "auto"
+    if parallel_tool_calls is not None:
+        kwargs["parallel_tool_calls"] = parallel_tool_calls
     # DeepSeek 默认开启思考模式，需要显式控制
     enable_thinking = (
         thinking
@@ -182,9 +218,10 @@ def _chat(messages: list[dict], *, response_format: dict | None = None,
             content = message.content or ""
             reasoning = getattr(message, "reasoning_content", None) or ""
             finish_reason = choice.finish_reason
+            tool_calls = _serialize_tool_calls(message)
 
             with _call_lock:
-                if not content.strip():
+                if not content.strip() and not tool_calls:
                     _usage["last_error"] = (
                         f"模型返回空内容，finish_reason={finish_reason}"
                     )
@@ -196,7 +233,8 @@ def _chat(messages: list[dict], *, response_format: dict | None = None,
             return {
                 "content": content,
                 "reasoning": reasoning,
-                "finish_reason": finish_reason
+                "finish_reason": finish_reason,
+                "tool_calls": tool_calls,
             }
         except Exception as exc:  # noqa: BLE001
             last_error = exc
@@ -210,6 +248,22 @@ def _chat(messages: list[dict], *, response_format: dict | None = None,
     raise BusinessError(
         "llm_call_failed",
         f"大模型调用失败：{type(last_error).__name__}: {last_error}"
+    )
+
+
+def chat_with_tools(messages: list[dict], tools: list[dict], *,
+                    max_tokens: int = 1200) -> dict:
+    """执行一次非思考模式工具调用对话。
+
+    Agent 层负责工具执行与循环；本函数只封装 API 调用、治理和 SDK 对象序列化。
+    """
+    return _chat(
+        messages,
+        tools=tools,
+        tool_choice="auto",
+        parallel_tool_calls=False,
+        max_tokens=max_tokens,
+        thinking=False,
     )
 
 
