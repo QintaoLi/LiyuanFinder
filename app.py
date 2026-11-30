@@ -1369,11 +1369,6 @@ def page_register_found() -> None:
         )
         st.caption("图片仅在本机读取与推理，不上传第三方服务。")
         st.markdown("**认领验证特征（可选）**")
-        st.info(
-            "请填写只有物主容易知道、且未出现在公开描述中的具体细节。"
-            "不要使用“是不是/有没有”或答案仅为“是/否”的问题；没有合适特征时两项都留空，"
-            "后续认领将转人工审批和线下交接。"
-        )
         verification_question = st.text_input(
             "不公开的问题", placeholder="例如：杯底刻着什么字？",
             help="问题会展示给认领人，但答案不会公开。",
@@ -1934,7 +1929,10 @@ def _agent_state() -> None:
 
 def _agent_accept_turn(turn) -> None:
     st.session_state["agent_model_messages"] = turn.messages
-    if turn.assistant_message:
+    # 卡片已经完整承载本轮结果或待确认操作时，不再重复展示模型说明文字。
+    # assistant_message 仍保留在模型上下文 turn.messages 中，后续对话不受影响。
+    has_visual_output = bool(turn.cards or turn.pending_actions)
+    if turn.assistant_message and not has_visual_output:
         st.session_state["agent_ui_messages"].append({
             "role": "assistant", "content": turn.assistant_message,
         })
@@ -2175,7 +2173,7 @@ def _render_agent_pending_actions() -> None:
                     f"**物品**：{_safe(draft.get('color'))} {_safe(draft.get('brand'))} "
                     f"{_safe(draft.get('subcategory') or draft.get('category'))}  \n"
                     f"**地点**：{_safe(location.get('campus'))} {_safe(location.get('place'))} {_safe(location.get('floor'))}  \n"
-                    f"**时间**：{_safe(draft.get('event_time'))}  \n"
+                    f"**时间**：{_safe(_format_event_time(draft.get('event_time')))}  \n"
                     f"**描述**：{_safe(draft.get('description'))}"
                 )
                 if display.get("duplicate_warning"):
@@ -2191,11 +2189,6 @@ def _render_agent_pending_actions() -> None:
                     verify_question = ""
                     verify_answer = ""
                     if action_type == "register_found":
-                        st.info(
-                            "隐藏验证为可选项。请询问只有物主容易知道、且未写在公开描述中的具体细节。"
-                            "不要使用“是不是/有没有”或答案仅为“是/否”的问题。没有合适特征时将两项都留空，"
-                            "后续认领会转人工审批和线下交接。"
-                        )
                         verify_question = st.text_input(
                             "隐藏验证问题（可选）", placeholder="例如：保护套内侧有什么图案？",
                             key=f"agent_verify_q_{action_id}",
