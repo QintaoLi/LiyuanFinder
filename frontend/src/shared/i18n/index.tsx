@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import type { PublicItem } from "@/shared/api/types";
 
 export type Locale = "zh" | "en";
 
@@ -15,6 +16,19 @@ export interface ItemLocationInput {
   floor?: string;
 }
 
+export interface ItemDisplayInfo {
+  /** 首屏可辨认主标题（优先登记人原文简短首句，避免分类偏差误导） */
+  headline: string;
+  /** 卡片次级补充说明（避免与主标题原文完全重复） */
+  summary: string;
+  /** 系统识别类别文案（如「手机」「Phone」） */
+  systemTag: string;
+  /** 原文与系统识别子类是否存在明显差异（如原文写无线耳机，系统归类手机） */
+  hasTagMismatch: boolean;
+  /** 原文提及泛称地点与结构化楼名存在对应关系提示（如「图书馆」与「汇典楼」） */
+  locationNote: string;
+}
+
 interface I18nContextValue {
   locale: Locale;
   setLocale: (next: Locale) => void;
@@ -26,9 +40,11 @@ interface I18nContextValue {
   colorLabel: (raw?: string) => string;
   placeLabel: (raw?: string) => string;
   floorLabel: (raw?: string) => string;
-  statusLabel: (raw?: string) => string;
+  statusLabel: (raw?: string, itemType?: "lost" | "found" | string) => string;
   itemTitle: (item?: ItemTitleInput | null) => string;
   itemLocation: (loc?: ItemLocationInput | null) => string;
+  itemDisplayInfo: (item?: Partial<PublicItem> | null, translatedDesc?: string) => ItemDisplayInfo;
+  semanticMethodLabel: (method?: string) => string;
 }
 
 const STORAGE_KEY = "liyuan_locale";
@@ -63,7 +79,6 @@ const CATEGORY_EN: Record<string, string> = {
 };
 
 const SUBCATEGORY_EN: Record<string, string> = {
-  // 电子产品
   手机: "Phone",
   智能手机: "Smartphone",
   耳机: "Earbuds",
@@ -88,7 +103,6 @@ const SUBCATEGORY_EN: Record<string, string> = {
   相机: "Camera",
   鼠标: "Mouse",
   键盘: "Keyboard",
-  // 学习用品
   教材: "Textbook",
   课本: "Textbook",
   书籍: "Book",
@@ -99,7 +113,6 @@ const SUBCATEGORY_EN: Record<string, string> = {
   文具盒: "Pencil Case",
   计算器: "Calculator",
   文具: "Stationery",
-  // 生活用品
   水杯: "Bottle",
   保温杯: "Thermos",
   水壶: "Water Bottle",
@@ -114,7 +127,6 @@ const SUBCATEGORY_EN: Record<string, string> = {
   钥匙串: "Keychain",
   门禁卡: "Access Card",
   日用品: "Daily Item",
-  // 衣物饰品
   外套: "Jacket",
   卫衣: "Hoodie",
   衣服: "Clothing",
@@ -126,7 +138,6 @@ const SUBCATEGORY_EN: Record<string, string> = {
   项链: "Necklace",
   手链: "Bracelet",
   戒指: "Ring",
-  // 证件卡片
   校园卡: "Campus Card",
   饭卡: "Campus Card",
   一卡通: "Campus Card",
@@ -137,14 +148,12 @@ const SUBCATEGORY_EN: Record<string, string> = {
   深圳通: "Shenzhen Tong Card",
   护照: "Passport",
   其他证件: "ID / Document",
-  // 体育用品
   球类: "Sports Ball",
   篮球: "Basketball",
   足球: "Soccer Ball",
   羽毛球拍: "Badminton Racket",
   球拍: "Racket",
   运动配件: "Sports Gear",
-  // 箱包
   背包: "Backpack",
   双肩包: "Backpack",
   双肩背包: "Backpack",
@@ -155,7 +164,6 @@ const SUBCATEGORY_EN: Record<string, string> = {
   钱包: "Wallet",
   卡包: "Card Holder",
   行李箱: "Suitcase",
-  // 其他
   其他物品: "Other Item",
   其他: "Other Item",
 };
@@ -224,7 +232,6 @@ const COLOR_EN: Record<string, string> = {
 };
 
 const BUILDING_EN: Record<string, string> = {
-  // 粤海校区
   汇典楼: "Huidian Bldg (North Library)",
   汇智楼: "Huizhi Bldg (South Library)",
   图书馆: "Library",
@@ -269,7 +276,6 @@ const BUILDING_EN: Record<string, string> = {
   立言门: "Liyan Gate (South)",
   立业门: "Liye Gate (SW)",
   致远门: "Zhiyuan Gate (South Area)",
-  // 丽湖校区
   启明楼: "Qiming Bldg (Central Library)",
   一期图书馆: "Phase I Library",
   四方楼: "Sifang Bldg",
@@ -328,24 +334,38 @@ const CN_DIGITS: Record<string, string> = {
   十: "10",
 };
 
-const STATUS_EN: Record<string, string> = {
-  open: "Open",
-  returned: "Returned",
-  revoked: "Revoked",
-  merged: "Merged",
-  pending_human_review: "Pending Staff Review",
-};
-
-const STATUS_ZH: Record<string, string> = {
-  open: "待认领",
-  returned: "已归还",
-  revoked: "已撤销",
-  merged: "已合并",
-  pending_human_review: "待人工审核",
+const SUBCATEGORY_SYNONYMS: Record<string, string[]> = {
+  手机: ["手机", "iphone", "电话"],
+  耳机: ["耳机", "airpods", "耳塞"],
+  水杯: ["水杯", "保温杯", "水壶", "茶杯", "马克杯", "杯子"],
+  雨伞: ["雨伞", "折叠伞", "阳伞", "伞"],
+  背包: ["背包", "双肩包", "双肩背包", "书包"],
+  充电器: ["充电器", "充电头", "充电宝", "移动电源"],
+  钥匙: ["钥匙", "钥匙串", "钥匙扣"],
+  校园卡: ["校园卡", "饭卡", "一卡通", "学生卡"],
 };
 
 export function hasCJK(text?: string | null): boolean {
   return Boolean(text && /[\u4e00-\u9fff]/.test(text));
+}
+
+/** 清理开头重复的日期时间/校区拾到模板，保留物品核心原文 */
+export function cleanItemDescription(raw?: string): string {
+  if (!raw) return "";
+  let s = raw.trim();
+  // 去掉开头的 ISO 或中文日期时间（例如 "2026-11-29 14:00 " 或 "2026年11月29日 14:00 在"）
+  s = s.replace(/^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?\s*(?:\d{1,2}:\d{2}(?::\d{2})?)?\s*在?\s*/, "");
+  // 去掉开头的"昨天下午在""今天上午在"等口语时间
+  s = s.replace(/^(?:今天|昨天|前天)?(?:上午|下午|中午|晚上|早上)?\s*在?\s*/, "");
+  // 去掉开头的校区 + 楼宇 + 丢失/拾到 + 数量词（例如 "粤海校区 汇典楼 拾到 "）
+  s = s.replace(
+    /^(?:粤海校区|丽湖校区)\s*[^\s，。,.;；]{0,14}\s*(?:一楼|二楼|三楼|四楼|五楼|\d+楼|\d+层)?\s*(?:丢失了?|丢了|遗失了?|拾到了?|捡到了?)\s*(?:一?[副部把个张只条块件双串])?\s*/,
+    "",
+  );
+  // 兜底去掉单独的动作前缀
+  s = s.replace(/^(?:丢失了?|丢了|遗失了?|拾到了?|捡到了?)\s*(?:一?[副部把个张只条块件双串])?\s*/, "");
+  s = s.replace(/^[，。,.;；:\s]+/, "").trim();
+  return s.length >= 4 ? s : raw.trim();
 }
 
 function translateFloorEn(raw: string): string {
@@ -425,7 +445,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     if (locale !== "en") return raw;
     const trimmed = raw.trim();
     if (BUILDING_EN[trimmed]) return BUILDING_EN[trimmed];
-    // 部分匹配（如“汇典楼一楼”或“汇文楼南座”）
     for (const [zh, en] of Object.entries(BUILDING_EN)) {
       if (trimmed.startsWith(zh) && trimmed.length > zh.length) {
         const rest = trimmed.slice(zh.length).trim();
@@ -441,10 +460,20 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return locale === "en" ? translateFloorEn(raw) : raw;
   };
 
-  const statusLabel = (raw?: string) => {
+  const statusLabel = (raw?: string, itemType?: "lost" | "found" | string) => {
     const key = raw || "open";
-    if (locale === "en") return STATUS_EN[key] || key;
-    return STATUS_ZH[key] || key;
+    if (key === "open") {
+      if (itemType === "lost") return locale === "en" ? "Looking" : "寻找中";
+      if (itemType === "found") return locale === "en" ? "Open" : "待认领";
+      return locale === "en" ? "Open" : "开放中";
+    }
+    if (key === "returned") return locale === "en" ? "Returned" : "已归还";
+    if (key === "revoked") return locale === "en" ? "Revoked" : "已撤销";
+    if (key === "merged") return locale === "en" ? "Merged" : "已合并";
+    if (key === "pending_human_review") {
+      return locale === "en" ? "Pending Staff Review" : "待人工审核";
+    }
+    return key;
   };
 
   const itemTitle = (item?: ItemTitleInput | null) => {
@@ -469,6 +498,100 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return locale === "en" ? parts.join(" · ") : parts.join(" ");
   };
 
+  const itemDisplayInfo = (
+    item?: Partial<PublicItem> | null,
+    translatedDesc?: string,
+  ): ItemDisplayInfo => {
+    if (!item) {
+      return {
+        headline: t("未分类物品", "Uncategorized Item"),
+        summary: "",
+        systemTag: "",
+        hasTagMismatch: false,
+        locationNote: "",
+      };
+    }
+
+    const rawDesc = String(item.description || "").trim();
+    const cleaned = cleanItemDescription(rawDesc);
+    const structuredTitle = itemTitle(item);
+    const systemTag =
+      (item.subcategory ? subcategoryLabel(item.subcategory) : "") ||
+      (item.category ? categoryLabel(item.category) : "");
+
+    // 判断识别子类与原文描述是否存在偏差（如原文是「无线耳机」，系统归类为「手机」）
+    let hasTagMismatch = false;
+    if (rawDesc && item.subcategory) {
+      const descLower = rawDesc.toLowerCase();
+      const synonyms = SUBCATEGORY_SYNONYMS[item.subcategory] || [item.subcategory];
+      const exactHit = synonyms.some((kw) => descLower.includes(kw.toLowerCase()));
+      // 特殊检查：若描述主物明显是背包/书包，但被归为水杯（如“双肩包里面装着水杯”）
+      const containerOverride =
+        item.subcategory === "水杯" &&
+        (descLower.includes("双肩包") || descLower.includes("背包") || descLower.includes("书包")) &&
+        descLower.indexOf("包") < (descLower.indexOf("杯") === -1 ? 999 : descLower.indexOf("杯"));
+      hasTagMismatch = !exactHit || containerOverride;
+    }
+
+    // 检查原文提到的地点泛称与结构化楼名关系（例如原文说图书馆，结构化为汇典楼/汇智楼/启明楼）
+    let locationNote = "";
+    const place = item.location?.place || "";
+    if (rawDesc.includes("图书馆") && place && !place.includes("图书馆")) {
+      locationNote =
+        locale === "en"
+          ? `Original text mentions Library; structured building is ${placeLabel(place)}.`
+          : `原文提到「图书馆」，结构化地点标注为「${place}」`;
+    }
+
+    // 选择首屏主标题与摘要：
+    // - 中文态或有英文译文时：优先展示简洁可辨认的首句（不再盲从可能误归类的子类名），次行展示其余补充细节
+    // - 英文态无译文时：若有偏差提示则用原文短句 + 识别标签，否则展示干净的英文结构化名称 + 原文摘要
+    const sourceText = locale === "en" && translatedDesc ? translatedDesc.trim() : cleaned;
+    const firstClause = sourceText
+      .split(/[，。,.;；\n]/)[0]
+      .trim();
+
+    let headline = structuredTitle;
+    let summary = locale === "en" && translatedDesc ? translatedDesc.trim() : cleaned;
+
+    if (locale === "zh") {
+      if (firstClause.length >= 3) {
+        headline = firstClause.length > 20 ? `${firstClause.slice(0, 19)}…` : firstClause;
+        // 避免摘要仅重复主标题：截去首句后的剩余文本作摘要，若无剩余且原文更长则保留原文
+        const rest = sourceText.slice(firstClause.length).replace(/^[，。,.;；\s]+/, "").trim();
+        summary = rest || (sourceText !== headline ? sourceText : "");
+      }
+    } else if (translatedDesc) {
+      headline = firstClause.length > 42 ? `${firstClause.slice(0, 41)}…` : firstClause;
+      const rest = sourceText.slice(firstClause.length).replace(/^[,.;:\s]+/, "").trim();
+      summary = rest || "";
+    } else if (hasTagMismatch && firstClause.length >= 3) {
+      // 英文态且存在明显归类冲突（如 F000001）：保留原文短句作标题，避免误称 "Black Phone"
+      headline = firstClause.length > 22 ? `${firstClause.slice(0, 21)}…` : firstClause;
+      const rest = cleaned.slice(firstClause.length).replace(/^[，。,.;；\s]+/, "").trim();
+      summary = rest;
+    }
+
+    return {
+      headline,
+      summary,
+      systemTag,
+      hasTagMismatch,
+      locationNote,
+    };
+  };
+
+  const semanticMethodLabel = (method?: string) => {
+    const m = (method || "").toLowerCase();
+    if (!m || m.includes("char") || m.includes("fallback") || m.includes("sequence")) {
+      return t("按文字重合程度比较", "Text overlap comparison");
+    }
+    if (m.includes("embed") || m.includes("bge") || m.includes("sentence") || m.includes("vector")) {
+      return t("本地语义向量比对", "Local semantic embeddings");
+    }
+    return t("规则与文本综合比较", "Rule & text comparison");
+  };
+
   return (
     <I18nContext.Provider
       value={{
@@ -485,6 +608,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         statusLabel,
         itemTitle,
         itemLocation,
+        itemDisplayInfo,
+        semanticMethodLabel,
       }}
     >
       {children}

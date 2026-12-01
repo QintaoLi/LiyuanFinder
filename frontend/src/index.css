@@ -39,6 +39,17 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
   }
+
+  /* 清晰的键盘焦点指示圈（不破坏鼠标点击观感） */
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* 移动端底部安全区留白 */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* 极浅中性建筑点阵微纹理（清透无黄调） */

@@ -14,6 +14,7 @@ export interface PublicItem {
   color?: string;
   brand?: string;
   description?: string;
+  handover_location?: string;
   event_time?: string;
   created_at?: string;
   location?: ItemLocation;
@@ -32,6 +33,10 @@ export interface ItemsListResponse {
   page: number;
   page_size: number;
   results: ItemSearchEntry[];
+}
+
+export interface ItemDetailResponse {
+  item: PublicItem;
 }
 
 export interface ItemsSummaryResponse {
@@ -57,4 +62,63 @@ export interface BootstrapResponse {
     embedding: { embedding_available?: boolean; method?: string; model?: string };
     clip: { available?: boolean; model?: string };
   };
+}
+
+export interface BreakdownDim {
+  similarity: number | null;
+  original_weight?: number;
+  weighted_contribution?: number;
+  reason?: string;
+  spatial_distance_m?: number | null;
+  spatial_status?: string;
+  method?: string;
+  detail?: string;
+}
+
+export interface MatchWeightConfig {
+  category?: string;
+  subcategory?: string;
+  source?: string;
+  description?: string;
+  weights?: Record<string, number>;
+}
+
+export interface MatchCandidate {
+  item: PublicItem;
+  score: number;
+  match_level?: string;
+  match_level_label?: string;
+  match_reasons?: string[];
+  compared_dimensions?: string[];
+  effective_weight?: number;
+  effective_weight_percent?: number;
+  information_sufficient?: boolean;
+  excluded?: boolean;
+  exclusion_reason?: string;
+  conflicts?: {
+    time?: boolean;
+    category?: boolean;
+    brand?: boolean;
+  };
+  weight_mode?: "adaptive" | "fixed" | string;
+  weight_config?: MatchWeightConfig | null;
+  semantic_method?: string;
+  breakdown?: Record<string, BreakdownDim>;
+}
+
+export interface MatchRunResponse {
+  source_item?: PublicItem;
+  candidates: MatchCandidate[];
+  candidate_count?: number;
+  excluded_count?: number;
+  excluded_by_status?: number;
+  excluded_by_time_conflict?: number;
+  insufficient_information_count?: number;
+  weight_mode?: "adaptive" | "fixed" | string;
+  weight_config?: MatchWeightConfig | null;
+  weights?: Record<string, number>;
+  minimum_effective_weight?: number;
+  image_similarity_available?: boolean;
+  semantic_embedding?: { embedding_available?: boolean; method?: string; model?: string };
+  message?: string;
 }

@@ -189,12 +189,17 @@ def test_spa_static_serving_mode_b(client: TestClient):
 
 
 def test_item_public_translation_and_cache(client: TestClient):
-    """验证按需翻译接口：仅翻译公开字段，第二次请求直接命中本地缓存。"""
+    """验证按需翻译接口：仅翻译公开字段，第二次请求直接命中本地缓存（不污染测试库）。"""
+    import uuid
+    from common import data_path, load_json, save_json
+
+    nonce = uuid.uuid4().hex[:6]
     reg = client.post(
         "/api/items/found",
         json={
-            "text": "2026-11-29 14:00 粤海校区 汇典楼 拾到 黑色 折叠雨伞，伞柄带蓝色绳子。",
+            "text": f"2026-11-29 14:00 粤海校区 汇典楼 拾到 黑色 折叠雨伞，伞柄带蓝色挂绳（批次 {nonce}）。",
             "contact_alias": "不应被翻译的私密联系人",
+            "duplicate_acknowledged": True,
             "verification_features": [
                 {"question": "伞柄挂绳上有什么图案？", "answer": "小海豚吊坠"},
             ],
@@ -211,21 +216,27 @@ def test_item_public_translation_and_cache(client: TestClient):
         assert "小海豚吊坠" not in text
         return "Black folding umbrella with a blue wrist strap."
 
-    with patch("backend.routers.items.llm.translate_public_text", side_effect=fake_translate):
-        r1 = client.post(f"/api/items/found/{item_id}/translate?target_lang=en")
-        assert r1.status_code == 200
-        d1 = r1.json()
-        assert d1["description"] == "Black folding umbrella with a blue wrist strap."
-        assert d1["cached"] is False
-        assert len(calls) >= 1
+    try:
+        with patch("backend.routers.items.llm.translate_public_text", side_effect=fake_translate):
+            r1 = client.post(f"/api/items/found/{item_id}/translate?target_lang=en")
+            assert r1.status_code == 200
+            d1 = r1.json()
+            assert d1["description"] == "Black folding umbrella with a blue wrist strap."
+            assert d1["cached"] is False
+            assert len(calls) >= 1
 
-        # 第二次请求命中缓存，不再触发 LLM 调用
-        prev_calls = len(calls)
-        r2 = client.post(f"/api/items/found/{item_id}/translate?target_lang=en")
-        assert r2.status_code == 200
-        d2 = r2.json()
-        assert d2["description"] == "Black folding umbrella with a blue wrist strap."
-        assert d2["cached"] is True
-        assert len(calls) == prev_calls
+            # 第二次请求命中缓存，不再触发 LLM 调用
+            prev_calls = len(calls)
+            r2 = client.post(f"/api/items/found/{item_id}/translate?target_lang=en")
+            assert r2.status_code == 200
+            d2 = r2.json()
+            assert d2["description"] == "Black folding umbrella with a blue wrist strap."
+            assert d2["cached"] is True
+            assert len(calls) == prev_calls
+    finally:
+        # 清理本条临时测试记录，保持 tests/data/liyuan_test.db 干净
+        found_path = data_path("found_items.json", "test")
+        cleaned = [i for i in load_json(found_path, []) if i.get("id") != item_id]
+        save_json(found_path, cleaned)
 
 

@@ -3,10 +3,12 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { RotateCcw, Wrench, Upload, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { apiRequest, ApiError } from "@/shared/api/client";
+import { invalidateAllItemQueries } from "@/shared/api/queries";
 import type { ItemSearchEntry, PublicItem } from "@/shared/api/types";
 import { ItemCard } from "@/shared/components/ItemCard";
 import { useI18n } from "@/shared/i18n";
 import { cn, formatEventTime } from "@/shared/lib/format";
+import { validateImageFile, validateVerificationPair } from "@/shared/lib/validation";
 
 interface ChatMessage {
   role: "assistant" | "user";
@@ -91,11 +93,13 @@ function RegisterActionCard({
   onExecuted: (next: AgentSessionResponse) => void;
   onCancelled: (next: AgentSessionResponse) => void;
 }) {
-  const { t, itemTitle, itemLocation } = useI18n();
+  const { locale, t, itemTitle, itemLocation } = useI18n();
+  const isEn = locale === "en";
   const isFound = action.action_type === "register_found";
   const label = isFound ? t("拾物", "Found Item") : t("失物", "Lost Item");
   const draft = action.display_payload.draft || {};
   const loc = draft.location || {};
+  const draftLabel = itemTitle(draft);
 
   const [alias, setAlias] = useState("");
   const [imagePath, setImagePath] = useState("");
@@ -106,10 +110,20 @@ function RegisterActionCard({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
+  const verifyProblems = isFound
+    ? validateVerificationPair(verifyQ, verifyA, draft.description || "", isEn)
+    : [];
+
   async function handleUpload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     setError("");
+    const clientErr = validateImageFile(file, isEn);
+    if (clientErr) {
+      setError(clientErr);
+      e.target.value = "";
+      return;
+    }
     setUploading(true);
     try {
       const form = new FormData();
@@ -131,13 +145,8 @@ function RegisterActionCard({
   async function handleConfirm(e: FormEvent) {
     e.preventDefault();
     setError("");
-    if (isFound && Boolean(verifyQ.trim()) !== Boolean(verifyA.trim())) {
-      setError(
-        t(
-          "隐藏验证问题与答案需同时填写，或同时留空。",
-          "Provide both the verification question and answer, or leave both blank.",
-        ),
-      );
+    if (isFound && verifyProblems.length > 0) {
+      setError(verifyProblems.join(" "));
       return;
     }
     setSubmitting(true);
@@ -297,12 +306,12 @@ function RegisterActionCard({
           </button>
           <button
             type="submit"
-            disabled={submitting || uploading}
+            disabled={submitting || uploading || verifyProblems.length > 0}
             className="btn-primary h-8 rounded-lg px-4 text-xs font-medium disabled:opacity-50"
           >
             {submitting
               ? t("写入中...", "Saving...")
-              : t(`确认登记${label}`, `Confirm ${label}`)}
+              : t(`确认登记${label}（${draftLabel}）`, `Confirm ${label} (${draftLabel})`)}
           </button>
         </div>
       </div>
@@ -467,11 +476,13 @@ export function AgentPage() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [session?.messages.length, session?.cards.length, session?.pending_actions.length]);
 
-  function updateSessionCache(next: AgentSessionResponse) {
+  function updateSessionOnly(next: AgentSessionResponse) {
     queryClient.setQueryData(["agent-session"], next);
-    queryClient.invalidateQueries({ queryKey: ["items-summary"] });
-    queryClient.invalidateQueries({ queryKey: ["home-feed"] });
-    queryClient.invalidateQueries({ queryKey: ["items-hall"] });
+  }
+
+  function updateSessionAfterMutation(next: AgentSessionResponse) {
+    queryClient.setQueryData(["agent-session"], next);
+    invalidateAllItemQueries(queryClient);
     queryClient.invalidateQueries({ queryKey: ["my-claims"] });
   }
 
@@ -486,7 +497,8 @@ export function AgentPage() {
         method: "POST",
         body: JSON.stringify({ content: trimmed }),
       });
-      updateSessionCache(next);
+      // 普通聊天只更新会话缓存，不误刷全站物品列表
+      updateSessionOnly(next);
     } catch (err) {
       setSendError(
         err instanceof ApiError
@@ -503,7 +515,7 @@ export function AgentPage() {
     const next = await apiRequest<AgentSessionResponse>("/api/agent/session/reset", {
       method: "POST",
     });
-    updateSessionCache(next);
+    updateSessionOnly(next);
   }
 
   if (isLoading) {
@@ -516,34 +528,42 @@ export function AgentPage() {
 
   if (session && !session.available) {
     return (
-      <div className="mx-auto max-w-xl rounded-xl border border-[#E6E6E4] bg-white p-6">
-        <h1 className="text-base font-semibold text-[#18181B]">
-          {t("智能助手未启用", "AI Assistant Unavailable")}
-        </h1>
-        <p className="mt-1.5 text-xs text-[#52525B]">
-          {t(
-            "当前环境未配置 DeepSeek API，可直接使用以下标准业务页面完成登记与查询。",
-            "DeepSeek API is not configured in this environment. You can use the standard pages below to report or search items.",
-          )}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2.5">
+      <div className="mx-auto max-w-xl space-y-4 rounded-xl border border-[#E6E6E4] bg-white p-6">
+        <div>
+          <h1 className="text-lg font-semibold text-[#18181B]">
+            {t("可以继续查找物品或按表单登记", "Continue Searching or Report via Standard Forms")}
+          </h1>
+          <p className="mt-1.5 text-xs leading-5 text-[#52525B]">
+            {t(
+              "当前环境未启用对话式智能助手（未配置大模型 API），但物品检索、多维智能匹配、失物/拾物登记与认领核验均可正常使用。",
+              "The conversational assistant is offline in this environment (LLM API unconfigured). Search, smart matching, reporting, and claiming are fully available.",
+            )}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <Link
+            to="/items"
+            className="btn-obsidian inline-flex min-h-[42px] items-center rounded-lg px-4 text-xs font-medium"
+          >
+            {t("浏览物品大厅", "Browse Items Directory")}
+          </Link>
           <Link
             to="/register/lost"
-            className="btn-primary rounded-lg px-4 py-2 text-xs font-medium"
+            className="btn-primary inline-flex min-h-[42px] items-center rounded-lg px-4 text-xs font-medium"
           >
-            {t("失物登记", "Report Lost")}
+            {t("我丢了东西（失物登记）", "Report Lost Item")}
           </Link>
           <Link
             to="/register/found"
-            className="btn-secondary rounded-lg px-4 py-2 text-xs font-medium text-[#18181B]"
+            className="btn-secondary inline-flex min-h-[42px] items-center rounded-lg px-4 text-xs font-medium text-[#18181B]"
           >
-            {t("拾物登记", "Report Found")}
+            {t("我捡到东西（拾物登记）", "Report Found Item")}
           </Link>
           <Link
-            to="/items"
-            className="btn-secondary rounded-lg px-4 py-2 text-xs font-medium text-[#18181B]"
+            to="/matching"
+            className="btn-secondary inline-flex min-h-[42px] items-center rounded-lg px-4 text-xs font-medium text-[#18181B]"
           >
-            {t("物品大厅", "Items Hall")}
+            {t("智能匹配", "Smart Matching")}
           </Link>
         </div>
       </div>
@@ -798,15 +818,15 @@ export function AgentPage() {
             <ClaimActionCard
               key={action.action_id}
               action={action}
-              onExecuted={updateSessionCache}
-              onCancelled={updateSessionCache}
+              onExecuted={updateSessionAfterMutation}
+              onCancelled={updateSessionOnly}
             />
           ) : (
             <RegisterActionCard
               key={action.action_id}
               action={action}
-              onExecuted={updateSessionCache}
-              onCancelled={updateSessionCache}
+              onExecuted={updateSessionAfterMutation}
+              onCancelled={updateSessionOnly}
             />
           ),
         )}

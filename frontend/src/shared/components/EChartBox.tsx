@@ -24,6 +24,10 @@ interface EChartBoxProps {
   height?: number;
 }
 
+/**
+ * 复用同一个 ECharts 实例与 ResizeObserver：
+ * 仅在组件挂载/卸载时 init/dispose，切语言或刷新数据时调用 setOption(notMerge: true) 平滑更新。
+ */
 export function EChartBox({ option, height = 280 }: EChartBoxProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const instanceRef = useRef<echarts.ECharts | null>(null);
@@ -33,7 +37,6 @@ export function EChartBox({ option, height = 280 }: EChartBoxProps) {
     if (!el) return;
     const chart = echarts.init(el);
     instanceRef.current = chart;
-    chart.setOption(option);
 
     const observer = new ResizeObserver(() => {
       chart.resize();
@@ -45,7 +48,15 @@ export function EChartBox({ option, height = 280 }: EChartBoxProps) {
       chart.dispose();
       instanceRef.current = null;
     };
+  }, []);
+
+  useEffect(() => {
+    instanceRef.current?.setOption(option, { notMerge: true });
   }, [option]);
+
+  useEffect(() => {
+    instanceRef.current?.resize();
+  }, [height]);
 
   return <div ref={containerRef} style={{ height }} className="w-full" />;
 }

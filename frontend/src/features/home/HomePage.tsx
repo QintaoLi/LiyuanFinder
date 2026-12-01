@@ -1,54 +1,54 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Search, ArrowUpRight } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import {
+  ChatCircleText,
+  HandHeart,
+  Package,
+  Tray,
+} from "@phosphor-icons/react";
 import { m } from "motion/react";
 import {
-  MagnifyingGlass,
-  Package,
-  HandHeart,
-  ChatCircleText,
-} from "@phosphor-icons/react";
-import { Link, useNavigate } from "react-router-dom";
-import { apiRequest } from "@/shared/api/client";
-import type {
-  BootstrapResponse,
-  ItemsListResponse,
-  ItemsSummaryResponse,
-  PublicItem,
-} from "@/shared/api/types";
+  fetchBootstrap,
+  fetchItemsList,
+  fetchItemsSummary,
+  itemsKeys,
+} from "@/shared/api/queries";
+import type { PublicItem } from "@/shared/api/types";
 import { ItemCard } from "@/shared/components/ItemCard";
 import { ItemDetailDrawer } from "@/shared/components/ItemDetailDrawer";
 import {
   SpotlightLink,
-  SPRING_INDICATOR,
   StaggerCard,
+  SPRING_INDICATOR,
 } from "@/shared/components/MotionPrimitives";
 import { useI18n } from "@/shared/i18n";
 import { cn } from "@/shared/lib/format";
 
-const HOT_CATEGORIES = ["全部", "电子产品", "证件卡类", "箱包钥匙", "生活用品", "学习用品"];
+const HOT_CATEGORIES = ["全部", "电子产品", "证件卡类", "生活用品", "箱包钥匙", "学习用品"];
 
 export function HomePage() {
   const navigate = useNavigate();
   const { t, campusLabel, categoryLabel } = useI18n();
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const [searchInput, setSearchInput] = useState("");
-  const [activeQuery, setActiveQuery] = useState("");
   const [selectedCampus, setSelectedCampus] = useState("全部");
-  const [selectedCategory, setSelectedCategory] = useState("全部");
   const [drawerItem, setDrawerItem] = useState<PublicItem | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
+  // 快捷键 `/` 聚焦首页搜索框
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (
-        e.key === "/" &&
-        document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA"
-      ) {
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (!isEditable && e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
-        requestAnimationFrame(() => {
-          searchInputRef.current?.focus();
-        });
+        window.requestAnimationFrame(() => searchInputRef.current?.focus());
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -57,41 +57,51 @@ export function HomePage() {
 
   const { data: bootstrap } = useQuery({
     queryKey: ["bootstrap"],
-    queryFn: () => apiRequest<BootstrapResponse>("/api/meta/bootstrap"),
+    queryFn: ({ signal }) => fetchBootstrap(signal),
+    staleTime: 60_000,
   });
 
-  const { data: summary } = useQuery({
-    queryKey: ["items-summary"],
-    queryFn: () => apiRequest<ItemsSummaryResponse>("/api/items/summary"),
+  const { data: summary, isLoading: loadingSummary } = useQuery({
+    queryKey: itemsKeys.summary(),
+    queryFn: ({ signal }) => fetchItemsSummary(signal),
   });
 
-  const isFiltering = Boolean(activeQuery.trim()) || selectedCategory !== "全部";
-  const { data: feed, isLoading, isError, error } = useQuery({
-    queryKey: ["home-feed", activeQuery, selectedCampus, selectedCategory],
-    queryFn: () => {
-      const params = new URLSearchParams({
-        item_type: activeQuery.trim() ? "all" : "found",
-        status: "open",
-        page: "1",
-        page_size: isFiltering ? "12" : "6",
-        sort_by: activeQuery.trim() ? "relevance" : "created_at",
-      });
-      if (activeQuery.trim()) params.set("query", activeQuery.trim());
-      if (selectedCampus !== "全部") params.set("campus", selectedCampus);
-      if (selectedCategory !== "全部") params.set("category", selectedCategory);
-      return apiRequest<ItemsListResponse>(`/api/items?${params.toString()}`);
-    },
+  const feedParams = useMemo(
+    () => ({
+      itemType: "found" as const,
+      status: "open" as const,
+      campus: selectedCampus,
+      sortBy: "created_at" as const,
+      page: 1,
+      pageSize: 6,
+    }),
+    [selectedCampus],
+  );
+
+  const {
+    data: feed,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: itemsKeys.list(feedParams),
+    queryFn: ({ signal }) => fetchItemsList(feedParams, signal),
   });
+
+  /** 首页搜索与类目筛选直接带条件跳入物品大厅，统一计数、排序与分页 */
+  function navigateToHall(opts: { query?: string; category?: string }) {
+    const sp = new URLSearchParams();
+    if (opts.query?.trim()) sp.set("query", opts.query.trim());
+    if (opts.category && opts.category !== "全部") sp.set("category", opts.category);
+    if (selectedCampus !== "全部") sp.set("campus", selectedCampus);
+    const qs = sp.toString();
+    navigate(qs ? `/items?${qs}` : "/items");
+  }
 
   function handleSearch(e: FormEvent) {
     e.preventDefault();
-    setActiveQuery(searchInput.trim());
-  }
-
-  function clearSearch() {
-    setSearchInput("");
-    setActiveQuery("");
-    setSelectedCategory("全部");
+    navigateToHall({ query: searchInput });
   }
 
   const campuses = ["全部", ...(bootstrap?.campuses ?? ["粤海校区", "丽湖校区"])];
@@ -99,14 +109,15 @@ export function HomePage() {
     bootstrap?.categories && bootstrap.categories.length > 0
       ? ["全部", ...bootstrap.categories.slice(0, 5)]
       : HOT_CATEGORIES;
+  const llmConfigured = Boolean(bootstrap?.capabilities?.llm?.configured);
 
   const serviceSteps = [
     {
       num: "01",
-      title: t("登记或智能检索", "Report or Search"),
+      title: t("先查线索或登记", "Search or Report"),
       desc: t(
-        "支持自然语言描述一键建档，或按校区、时间、类别与编号快速排查公开招领记录。",
-        "Describe an item in plain text or filter public listings by campus, category, date, or ID.",
+        "按关键词、校区、类别快速排查公开招领记录；未找到时用一句话登记失物，系统自动协助比对。",
+        "Search public listings by item, building, or ID first. If not found, report in plain text to match against new items.",
       ),
     },
     {
@@ -141,7 +152,7 @@ export function HomePage() {
                   <span className="h-px w-5 bg-[#D4D4D8]" />
                   <span>{t("粤海 · 丽湖", "Yuehai · Lihu")}</span>
                 </div>
-                <h1 className="mt-2.5 text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#18181B] md:text-[40px]">
+                <h1 className="mt-2.5 text-[30px] font-semibold leading-[1.14] tracking-[-0.03em] text-[#18181B] md:text-[40px]">
                   {t("荔园失物招领", "SZU Lost & Found")}
                 </h1>
                 <p className="mt-2.5 max-w-xl text-sm leading-6 text-[#52525B]">
@@ -163,33 +174,27 @@ export function HomePage() {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder={t(
-                    "搜索物品、地点或编号（如：图书馆 耳机 / F001）",
-                    "Search item, location, or ID (e.g. Library earphones / F001)",
+                    "输入物品、地点或完整编号（如：耳机 / 汇典楼 / F000001）",
+                    "Search item, building, or full ID (e.g. earbuds / F000001)",
                   )}
-                  className="h-full min-w-0 flex-1 bg-transparent px-1.5 text-[14.5px] text-[#18181B] outline-none placeholder:text-[#A1A1AA]"
+                  className="h-full min-w-0 flex-1 bg-transparent px-1.5 text-[14px] text-[#18181B] outline-none placeholder:text-[#A1A1AA]"
                 />
-                {activeQuery ? (
-                  <button
-                    type="button"
-                    onClick={clearSearch}
-                    className="px-2 text-xs text-[#71717A] transition-colors hover:text-[#18181B]"
-                  >
-                    {t("清除", "Clear")}
-                  </button>
-                ) : (
+                {!searchInput && (
                   <kbd className="hidden rounded border border-[#E6E6E4] bg-[#F9F9F8] px-1.5 py-0.5 text-[11px] font-medium text-[#71717A] sm:inline-block">
                     /
                   </kbd>
                 )}
 
-                <Link
-                  to="/agent"
-                  title={t("用自然语言向智能助手提问", "Ask the AI assistant")}
-                  className="btn-secondary hidden h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-xs font-medium sm:inline-flex"
-                >
-                  <ChatCircleText size={15} weight="duotone" className="text-[#7A1B33]" />
-                  <span>{t("问助手", "Ask AI")}</span>
-                </Link>
+                {llmConfigured && (
+                  <Link
+                    to="/agent"
+                    title={t("用自然语言向智能助手提问", "Ask the AI assistant")}
+                    className="btn-secondary hidden h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-xs font-medium sm:inline-flex"
+                  >
+                    <ChatCircleText size={15} weight="duotone" className="text-[#7A1B33]" />
+                    <span>{t("问助手", "Ask AI")}</span>
+                  </Link>
+                )}
 
                 <button
                   type="submit"
@@ -200,25 +205,19 @@ export function HomePage() {
               </form>
 
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-0.5 text-xs text-[#71717A]">{t("快速筛选：", "Filter:")}</span>
-                {categoryChips.map((cat) => {
-                  const active = selectedCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat)}
-                      className={cn(
-                        "whitespace-nowrap rounded-full border px-2.5 py-1 text-xs transition-colors",
-                        active
-                          ? "border-[#18181B] bg-[#18181B] font-medium text-white"
-                          : "border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#C4C4CC] hover:text-[#18181B]",
-                      )}
-                    >
-                      {categoryLabel(cat)}
-                    </button>
-                  );
-                })}
+                <span className="mr-0.5 text-xs text-[#71717A]">
+                  {t("按类目逛大厅：", "Browse:")}
+                </span>
+                {categoryChips.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => navigateToHall({ category: cat })}
+                    className="whitespace-nowrap rounded-full border border-[#E4E4E7] bg-white px-2.5 py-1 text-xs text-[#52525B] transition-colors hover:border-[#18181B] hover:text-[#18181B]"
+                  >
+                    {categoryLabel(cat)}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -226,7 +225,7 @@ export function HomePage() {
             <div className="space-y-3 lg:col-span-5">
               <SpotlightLink
                 to="/register/lost"
-                className="spotlight-primary group flex items-center justify-between rounded-lg bg-[#7A1B33] px-5 py-4.5 text-white hover:bg-[#611327]"
+                className="spotlight-primary group flex min-h-[76px] items-center justify-between rounded-lg bg-[#7A1B33] px-5 py-4 text-white hover:bg-[#611327]"
               >
                 <div className="relative z-10 flex items-center gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white/12 transition-colors group-hover:bg-white/18">
@@ -248,7 +247,7 @@ export function HomePage() {
 
               <SpotlightLink
                 to="/register/found"
-                className="surface-elevated spotlight-light group flex items-center justify-between rounded-lg border border-[#E6E6E4] bg-white px-5 py-4.5 text-[#18181B]"
+                className="surface-elevated spotlight-light group flex min-h-[76px] items-center justify-between rounded-lg border border-[#E6E6E4] bg-white px-5 py-4 text-[#18181B]"
               >
                 <div className="relative z-10 flex items-center gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#F9F0F2] transition-colors group-hover:bg-[#F2DFE4]">
@@ -259,7 +258,7 @@ export function HomePage() {
                       {t("我捡到东西", "I Found Something")}
                     </div>
                     <div className="mt-0.5 text-xs text-[#71717A]">
-                      {t("录入拾物与保管位置，设置防冒领验证", "Log a found item & handover spot")}
+                      {t("录入公开特征与保管线索，可选设验证题", "Log found item, handover clue & quiz")}
                     </div>
                   </div>
                 </div>
@@ -268,29 +267,42 @@ export function HomePage() {
                 </span>
               </SpotlightLink>
 
+              {/* 实时台账（全部来自后端实时接口，未返回时显示骨架占位而非 0） */}
               <div className="grid grid-cols-3 divide-x divide-[#E6E6E4] rounded-lg border border-[#E6E6E4] bg-white py-3 text-center tabular-nums">
                 <div>
                   <div className="font-mono text-base font-semibold text-[#18181B]">
-                    {summary?.open_found_count ?? "—"}
+                    {loadingSummary ? (
+                      <span className="skeleton-shimmer inline-block h-5 w-8 rounded align-middle" />
+                    ) : (
+                      summary?.open_found_count ?? "—"
+                    )}
                   </div>
                   <div className="mt-0.5 text-[11px] text-[#71717A]">
                     {t("在招领物品", "Open Found")}
                   </div>
                 </div>
                 <div>
-                  <div className="font-mono text-base font-semibold text-[#266A4A]">
-                    {summary?.returned_count ?? "—"}
+                  <div className="font-mono text-base font-semibold text-[#18181B]">
+                    {loadingSummary ? (
+                      <span className="skeleton-shimmer inline-block h-5 w-8 rounded align-middle" />
+                    ) : (
+                      summary?.lost_count ?? "—"
+                    )}
                   </div>
                   <div className="mt-0.5 text-[11px] text-[#71717A]">
-                    {t("已成功归还", "Returned")}
+                    {t("失物登记数", "Lost Reports")}
                   </div>
                 </div>
                 <div>
-                  <div className="font-mono text-base font-semibold text-[#18181B]">
-                    {t("78 栋", "78 Bldgs")}
+                  <div className="font-mono text-base font-semibold text-[#266A4A]">
+                    {loadingSummary ? (
+                      <span className="skeleton-shimmer inline-block h-5 w-8 rounded align-middle" />
+                    ) : (
+                      summary?.returned_count ?? "—"
+                    )}
                   </div>
                   <div className="mt-0.5 text-[11px] text-[#71717A]">
-                    {t("校园图谱覆盖", "Campus Graph")}
+                    {t("已成功归还", "Returned")}
                   </div>
                 </div>
               </div>
@@ -299,7 +311,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* BAND 2：纯白全宽画廊带 */}
+      {/* BAND 2：纯白全宽画廊带（固定展示最近 6 条开放招领） */}
       <section className="border-b border-[#E6E6E4] bg-white">
         <div className="mx-auto max-w-[1180px] space-y-5 px-4 py-10 md:px-6 md:py-11">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -308,27 +320,19 @@ export function HomePage() {
                 PUBLIC REGISTRY
               </div>
               <div className="mt-1 flex items-baseline gap-3">
-                <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#18181B] tabular-nums">
-                  {isFiltering
-                    ? `${t("筛选结果", "Results")} · ${feed?.total ?? 0}`
-                    : t("最新招领", "Latest Found Items")}
+                <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#18181B] tabular-nums md:text-[22px]">
+                  {t("最新招领", "Latest Found Items")}
                 </h2>
-                {isFiltering ? (
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/items?query=${encodeURIComponent(activeQuery)}`)}
-                    className="text-xs font-medium text-[#7A1B33] hover:underline"
-                  >
-                    {t("在物品大厅高级筛选", "Advanced filters")}
-                  </button>
-                ) : (
-                  <Link
-                    to="/items"
-                    className="text-xs font-medium text-[#71717A] transition-colors hover:text-[#18181B]"
-                  >
-                    {t("查看全部记录", "View all")}
-                  </Link>
-                )}
+                <Link
+                  to={
+                    selectedCampus !== "全部"
+                      ? `/items?type=found&campus=${encodeURIComponent(selectedCampus)}`
+                      : "/items?type=found"
+                  }
+                  className="text-xs font-medium text-[#7A1B33] transition-colors hover:underline"
+                >
+                  {t("查看全部记录", "View all")}
+                </Link>
               </div>
             </div>
 
@@ -341,7 +345,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => setSelectedCampus(campus)}
                     className={cn(
-                      "relative rounded px-3.5 py-1.5 text-xs transition-colors",
+                      "relative min-h-[34px] rounded px-3.5 py-1.5 text-xs transition-colors",
                       active ? "font-medium text-white" : "text-[#52525B] hover:text-[#18181B]",
                     )}
                   >
@@ -360,55 +364,68 @@ export function HomePage() {
           </div>
 
           {isError ? (
-            <div className="rounded-lg border border-[#F2C6C2] bg-[#FEF3F2] px-4 py-3 text-sm text-[#B42318]">
-              {t("加载失败：", "Failed to load: ")}
-              {(error as Error)?.message || t("请稍后重试", "Please retry")}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#F2C6C2] bg-[#FEF3F2] px-4 py-3 text-sm text-[#B42318]">
+              <span>
+                {t("加载最新招领失败：", "Failed to load listings: ")}
+                {(error as Error)?.message || t("请稍后重试", "Please retry")}
+              </span>
+              <button
+                type="button"
+                onClick={() => void refetch()}
+                className="rounded border border-[#F2C6C2] bg-white px-3 py-1 text-xs font-medium"
+              >
+                {t("重试", "Retry")}
+              </button>
             </div>
           ) : isLoading ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="skeleton-shimmer h-[194px] rounded-lg border border-[#E6E6E4]"
+                  className="skeleton-shimmer h-[196px] rounded-lg border border-[#E6E6E4]"
                 />
               ))}
             </div>
-          ) : feed?.results.length ? (
+          ) : feed && feed.results.length > 0 ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {feed.results.map((entry, idx) => (
                 <StaggerCard key={entry.item.id} index={idx}>
                   <ItemCard
                     item={entry.item}
-                    relevance={entry.relevance}
+                    showRelevance={false}
                     onSelect={setDrawerItem}
                   />
                 </StaggerCard>
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-[#E6E6E4] bg-[#FAFAFA] p-10 text-center">
-              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[#F9F0F2]">
-                <MagnifyingGlass size={24} weight="duotone" className="text-[#7A1B33]" />
+            <div className="flex flex-col items-center rounded-lg border border-[#E6E6E4] bg-[#F9F9F8] px-6 py-12 text-center">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg border border-[#E6E6E4] bg-white">
+                <Tray size={24} weight="duotone" className="text-[#7A1B33]" />
               </div>
-              <p className="text-sm text-[#52525B]">
-                {t(
-                  "当前筛选条件下暂无开放记录。可切换校区或分类，或直接发布失物登记。",
-                  "No open items match your current filter. Try another campus or report a lost item.",
-                )}
+              <p className="text-sm font-medium text-[#18181B]">
+                {selectedCampus !== "全部"
+                  ? t(
+                      `${campusLabel(selectedCampus)}暂无在招领记录`,
+                      `No open found items in ${campusLabel(selectedCampus)}`,
+                    )
+                  : t("暂无公开招领记录", "No open found items yet")}
               </p>
-              <div className="mt-4 flex justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={clearSearch}
-                  className="btn-secondary rounded-md px-4 py-1.5 text-xs font-medium"
-                >
-                  {t("重置筛选", "Reset")}
-                </button>
+              <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+                {selectedCampus !== "全部" && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCampus("全部")}
+                    className="btn-secondary min-h-[38px] rounded-md px-4 py-1.5 text-xs font-medium"
+                  >
+                    {t("查看全部校区", "Show all campuses")}
+                  </button>
+                )}
                 <Link
                   to="/register/lost"
-                  className="btn-primary rounded-md px-4 py-1.5 text-xs font-medium"
+                  className="btn-primary inline-flex min-h-[38px] items-center rounded-md px-4 py-1.5 text-xs font-medium"
                 >
-                  {t("登记失物", "Report Lost")}
+                  {t("登记我的失物", "Report a Lost Item")}
                 </Link>
               </div>
             </div>
@@ -416,20 +433,24 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* BAND 3：浅中性灰流程带（清透无黄调） */}
+      {/* BAND 3：淡浅灰全宽带 · 三步认领与核验流程 */}
       <section className="bg-[#F2F2F1]">
-        <div className="mx-auto max-w-[1180px] px-4 py-9 md:px-6 md:py-10">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+        <div className="mx-auto max-w-[1180px] px-4 py-11 md:px-6 md:py-12">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#71717A]">
                 HOW IT WORKS
               </div>
               <h2 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-[#18181B]">
-                {t("校园寻物与线下交接流程", "How Claiming & Handover Works")}
+                {t("认领与核验流程", "How Claiming & Handover Works")}
               </h2>
             </div>
-            <Link to="/claim" className="text-xs font-medium text-[#7A1B33] hover:underline">
+            <Link
+              to="/claim"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#7A1B33] hover:underline"
+            >
               {t("前往认领中心", "Go to Claim Center")}
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -437,13 +458,13 @@ export function HomePage() {
             {serviceSteps.map((step) => (
               <div
                 key={step.num}
-                className="rounded-lg border border-[#E6E6E4] bg-white p-5"
+                className="rounded-lg border border-[#E4E4E2] bg-white p-5 transition-colors hover:border-[#D1D1CE]"
               >
-                <div className="font-mono text-xs font-semibold tracking-[0.08em] text-[#7A1B33]">
+                <div className="font-mono text-xs font-semibold tracking-[0.06em] text-[#7A1B33]">
                   STEP {step.num}
                 </div>
-                <h3 className="mt-2 text-sm font-semibold text-[#18181B]">{step.title}</h3>
-                <p className="mt-1.5 text-xs leading-6 text-[#52525B]">{step.desc}</p>
+                <h3 className="mt-2 text-[15px] font-semibold text-[#18181B]">{step.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-5 text-[#52525B]">{step.desc}</p>
               </div>
             ))}
           </div>
