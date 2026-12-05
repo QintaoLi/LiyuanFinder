@@ -1,0 +1,84 @@
+{
+  "baseline": "matcher_v1",
+  "created_at": "2026-11-27T11:22:39+08:00",
+  "project_root": "D:\\LiyuanFinder",
+  "python": "3.14.3",
+  "frozen_files": [
+    {
+      "path": "baseline/matcher_v1/match_items.py",
+      "source": "scripts/match_items.py",
+      "sha256": "12d114b841fd68d393365577646537a080bbbb37cfd76cae1e328b2fe757d5ce",
+      "source_sha256": "12d114b841fd68d393365577646537a080bbbb37cfd76cae1e328b2fe757d5ce",
+      "identical_to_source": true,
+      "size": 31478
+    },
+    {
+      "path": "baseline/matcher_v1/common.py",
+      "source": "scripts/common.py",
+      "sha256": "43362cf7883b469dcf0d2b39f0c41f175200db47da3de3ca585b88330f621143",
+      "source_sha256": "43362cf7883b469dcf0d2b39f0c41f175200db47da3de3ca585b88330f621143",
+      "identical_to_source": true,
+      "size": 32507
+    }
+  ],
+  "algorithm": {
+    "name": "多维度加权匹配（确定性规则，非 Embedding）",
+    "weights": {
+      "category": 0.3,
+      "color": 0.15,
+      "location": 0.2,
+      "time": 0.15,
+      "brand": 0.1,
+      "description": 0.1
+    },
+    "weight_groups": {
+      "物品类别": 0.3,
+      "颜色": 0.15,
+      "地点": 0.2,
+      "时间": 0.15,
+      "品牌及外观描述": 0.2
+    },
+    "location_subweights": {
+      "campus": 0.4,
+      "zone": 0.2,
+      "building": 0.3,
+      "floor": 0.1
+    },
+    "minimum_effective_weight": 0.6,
+    "time_decay_hours": 72.0,
+    "time_conflict_hours": 2.0,
+    "time_similarity_formula": "exp(-delta_t / 72)，delta_t 为小时",
+    "match_level_thresholds": {
+      "high": 85,
+      "possible": 65,
+      "low": 40,
+      "insufficient_information": "有效权重 < 0.60 时优先标记"
+    },
+    "category_scores": {
+      "same_subcategory": 1.0,
+      "same_category_only": 0.7,
+      "same_category_diff_sub": 0.5,
+      "different": 0.0
+    },
+    "semantic_model_note": "字符级相似度（Jaccard二元组+编辑距离），不是Embedding语义模型",
+    "baseline_keyword_algorithm": {
+      "fields": [
+        "category",
+        "subcategory",
+        "color",
+        "brand"
+      ],
+      "score": "失物字段字面命中率（0-100），无同义词/模糊/时间推理"
+    }
+  },
+  "golden_cases": {
+    "path": "baseline/golden_cases.json",
+    "sha256": "45f8682b38ec531ed236f7b3f6e1845da2bc8c1136070ee6ba38ba57fbeefc14",
+    "case_count": 15,
+    "tolerance": 1e-09
+  },
+  "usage": {
+    "verify": "python baseline/run_baseline.py --verify",
+    "score": "python baseline/run_baseline.py --input-file <pairs.json>"
+  }
+}

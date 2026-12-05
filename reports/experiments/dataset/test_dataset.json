@@ -1,0 +1,5990 @@
+{
+ "meta": {
+  "seed": 20261128,
+  "lost_count": 100,
+  "found_count": 100,
+  "pair_count": 70,
+  "negative_count": 30,
+  "distractor_count": 30,
+  "with_images": true,
+  "noise_stats": {
+   "同义词替换": 18,
+   "失物缺颜色": 7,
+   "地点偏差-同校区": 18,
+   "拾物缺颜色": 7,
+   "失物描述缺细节": 13,
+   "失物缺品牌": 12,
+   "地点偏差-跨校区（仍正确匹配）": 6
+  },
+  "data_label": "模拟数据-非真实师生信息",
+  "image_notice": "图片为 ImageGen 生成的合成商品照片，不含真实师生物品与个人信息，仅用于算法实验"
+ },
+ "lost_items": [
+  {
+   "id": "L100001",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "藏青色",
+   "brand": "小米",
+   "model": "SZ-双851",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "致理楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-01T10:00:00+08:00",
+   "description": "2026年11月01日10:00在粤海校区致理楼一层丢失一个藏青色小米双肩包，右侧挂着黄色小鸭挂饰。",
+   "image_path": "images/experiment/bag_blue_front.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100002",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "雨伞",
+   "color": "黑色",
+   "brand": "天堂伞",
+   "model": "SZ-雨374",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "修业广场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-02T14:00:00+08:00",
+   "description": "2026年11月02日14:00在丽湖校区修业广场四层丢失一个黑色天堂伞雨伞，伞柄是木纹的。",
+   "image_path": "images/experiment/umbrella_black_front.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100003",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "白色",
+   "brand": "膳魔师",
+   "model": "SZ-保298",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "听山餐厅",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-03T15:00:00+08:00",
+   "description": "2026年11月03日15:00在粤海校区听山餐厅三层丢失一个白色膳魔师保温杯，杯身贴着橙色圆形贴纸。",
+   "image_path": "images/experiment/bottle_white_front.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100004",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "",
+   "brand": "索尼",
+   "model": "SZ-耳909",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "演会中心",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-04T14:00:00+08:00",
+   "description": "2026年11月04日14:00在粤海校区演会中心一层丢失一个索尼耳机，充电盒盖内侧有细小磨痕。",
+   "image_path": "images/experiment/earphone_gray_front.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100005",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "棕色",
+   "brand": "稻草人",
+   "model": "SZ-钱503",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "启明楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-05T09:00:00+08:00",
+   "description": "2026年11月05日09:00在丽湖校区启明楼三层丢失一个棕色稻草人钱包，内层夹着一张橙色卡片。",
+   "image_path": "images/experiment/wallet_brown_front.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100006",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "耐克",
+   "model": "SZ-帽313",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟新门",
+    "floor": ""
+   },
+   "event_time": "2026-11-06T17:00:00+08:00",
+   "description": "2026年11月06日17:00在丽湖校区惟新门丢失一个红色耐克帽子，正面有白色刺绣标志。",
+   "image_path": "images/experiment/cap_red_front.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100007",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "行李箱",
+   "color": "黑色",
+   "brand": "美旅",
+   "model": "SZ-行960",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇紫楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-03T04:45:00+08:00",
+   "description": "2026年11月03日04:45在粤海校区汇紫楼四层丢失一个黑色美旅行李箱，箱体贴着航空托运标签。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100008",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "罗技",
+   "model": "SZ-鼠927",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟新门",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-14T18:00:00+08:00",
+   "description": "2026年11月14日18:00在丽湖校区惟新门三层丢失一个黑色罗技鼠标，底部脚贴磨损严重。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100009",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "笔记本电脑",
+   "color": "",
+   "brand": "惠普",
+   "model": "SZ-笔111",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "和弦桥",
+    "floor": ""
+   },
+   "event_time": "2026-11-15T19:45:00+08:00",
+   "description": "2026年11月15日19:45在丽湖校区和弦桥丢失一个惠普笔记本电脑，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100010",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "晨光",
+   "model": "SZ-文970",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文汇礼堂",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-05T20:15:00+08:00",
+   "description": "2026年11月05日20:15在丽湖校区文汇礼堂二层丢失一个灰色晨光文具袋，拉链头换过一次。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100011",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "不锈钢色",
+   "brand": "象印",
+   "model": "SZ-保741",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "一期图书馆",
+    "floor": ""
+   },
+   "event_time": "2026-11-19T23:45:00+08:00",
+   "description": "2026年11月19日23:45在丽湖校区一期图书馆丢失一个不锈钢色象印保温杯，杯身贴着圆形贴纸。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100012",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "耐克",
+   "model": "SZ-帽415",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "下弦桥",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-18T04:30:00+08:00",
+   "description": "2026年11月18日04:30在丽湖校区下弦桥三层丢失一个红色耐克帽子，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100013",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "SZ-校233",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "致远门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-11T21:15:00+08:00",
+   "description": "2026年11月11日21:15在粤海校区致远门四层丢失一个蓝色深圳大学校园卡，卡面照片一角有折痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100014",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "",
+   "brand": "斯伯丁",
+   "model": "SZ-篮582",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "伐木餐厅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-11T17:45:00+08:00",
+   "description": "2026年11月11日17:45在丽湖校区伐木餐厅一层丢失一个斯伯丁篮球，球面写着院系简称。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100015",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-双738",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "梧桐树",
+    "floor": ""
+   },
+   "event_time": "2026-11-16T23:30:00+08:00",
+   "description": "2026年11月16日23:30在丽湖校区梧桐树丢失一个黑色小米双肩包，侧袋插着一把折叠伞。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100016",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "罗技",
+   "model": "SZ-鼠336",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇元楼",
+    "floor": ""
+   },
+   "event_time": "2026-11-07T19:15:00+08:00",
+   "description": "2026年11月07日19:15在粤海校区汇元楼丢失一个黑色罗技鼠标，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100017",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "黑色",
+   "brand": "Apple",
+   "model": "APPL-耳159",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "南区宿舍",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-04T00:45:00+08:00",
+   "description": "2026年11月04日00:45在粤海校区南区宿舍三层丢失一个黑色Apple耳机，充电盒盖内侧有细小磨痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100018",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "绿色",
+   "brand": "高等教育出版社",
+   "model": "SZ-教953",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-06T01:15:00+08:00",
+   "description": "2026年11月06日01:15在丽湖校区惟文门四层丢失一个绿色高等教育出版社教材，扉页写着课程名。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100019",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "",
+   "model": "SZ-保584",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "教学科研区",
+    "place": "守璞楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-04T20:00:00+08:00",
+   "description": "2026年11月04日20:00在丽湖校区守璞楼一层丢失一个黑色保温杯，杯身贴着圆形贴纸。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100020",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "耐克",
+   "model": "SZ-帽893",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "游泳池",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-11T17:30:00+08:00",
+   "description": "2026年11月11日17:30在丽湖校区游泳池二层丢失一个红色耐克帽子，正面有白色刺绣标志。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100021",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银934",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文韬楼",
+    "floor": ""
+   },
+   "event_time": "2026-11-14T05:15:00+08:00",
+   "description": "2026年11月14日05:15在丽湖校区文韬楼丢失一个蓝色中国银行银行卡，卡号后四位已磨损。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100022",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "李宁",
+   "model": "SZ-跳987",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇紫楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-14T04:15:00+08:00",
+   "description": "2026年11月14日04:15在粤海校区汇紫楼三层丢失一个蓝色李宁跳绳，手柄带防滑纹。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100023",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "行李箱",
+   "color": "黑色",
+   "brand": "新秀丽",
+   "model": "SZ-行546",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "朝夕楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-02T22:45:00+08:00",
+   "description": "2026年11月02日22:45在粤海校区朝夕楼三层丢失一个黑色新秀丽行李箱，箱体贴着航空托运标签。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100024",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "充电线",
+   "color": "黑色",
+   "brand": "绿联",
+   "model": "SZ-充889",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "采葛餐厅",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-10T23:30:00+08:00",
+   "description": "2026年11月10日23:30在丽湖校区采葛餐厅四层丢失一个黑色绿联充电线，接口处缠着胶带。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100025",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "笔记本电脑",
+   "color": "银灰色",
+   "brand": "惠普",
+   "model": "SZ-笔956",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "教学科研区",
+    "place": "明德楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-08T20:45:00+08:00",
+   "description": "2026年11月08日20:45在丽湖校区明德楼二层丢失一个银灰色惠普笔记本电脑，掌托处留有贴纸痕迹。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100026",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "得力",
+   "model": "SZ-文344",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "守正楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-21T23:00:00+08:00",
+   "description": "2026年11月21日23:00在丽湖校区守正楼二层丢失一个灰色得力文具袋，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100027",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "雨伞",
+   "color": "黑色",
+   "brand": "",
+   "model": "SZ-雨317",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇文楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-18T03:45:00+08:00",
+   "description": "2026年11月18日03:45在粤海校区汇文楼四层丢失一个黑色雨伞，伞柄是木纹的。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100028",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "",
+   "brand": "阿迪达斯",
+   "model": "SZ-帽254",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "图书馆区",
+    "place": "汇典楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-03T03:00:00+08:00",
+   "description": "2026年11月03日03:00在粤海校区汇典楼一层丢失一个阿迪达斯帽子，正面有白色刺绣标志。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100029",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银866",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "三角梅",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-20T04:00:00+08:00",
+   "description": "2026年11月20日04:00在丽湖校区三角梅四层丢失一个蓝色中国银行银行卡，卡号后四位已磨损。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100030",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "李宁",
+   "model": "SZ-篮752",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "时光广场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-18T18:00:00+08:00",
+   "description": "2026年11月18日18:00在粤海校区时光广场三层丢失一个橙色李宁篮球，球面写着院系简称。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100031",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "黑色",
+   "brand": "金利来",
+   "model": "SZ-钱779",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "上弦桥",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-06T18:45:00+08:00",
+   "description": "2026年11月06日18:45在丽湖校区上弦桥三层丢失一个黑色金利来钱包，内层夹着一张橙色卡片。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100032",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "白色",
+   "brand": "雷蛇",
+   "model": "SZ-鼠554",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "修业广场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-03T05:45:00+08:00",
+   "description": "2026年11月03日05:45在丽湖校区修业广场四层丢失一个白色雷蛇鼠标，底部脚贴磨损严重。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100033",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-手539",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "梧桐树",
+    "floor": ""
+   },
+   "event_time": "2026-11-22T05:00:00+08:00",
+   "description": "2026年11月22日05:00在丽湖校区梧桐树丢失一个黑色小米手机，背面有一道浅划痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100034",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "得力",
+   "model": "SZ-文297",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-09T01:15:00+08:00",
+   "description": "2026年11月09日01:15在丽湖校区惟文门二层丢失一个灰色得力文具袋，拉链头换过一次。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100035",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "",
+   "brand": "",
+   "model": "SZ-保577",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "立业门",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-04T17:00:00+08:00",
+   "description": "2026年11月04日17:00在粤海校区立业门二层丢失一个保温杯，杯身贴着圆形贴纸。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100036",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "围巾",
+   "color": "灰色",
+   "brand": "无印良品",
+   "model": "SZ-围881",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇文楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-03T18:45:00+08:00",
+   "description": "2026年11月03日18:45在粤海校区汇文楼三层丢失一个灰色无印良品围巾，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100037",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "",
+   "model": "SZ-校631",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "立功门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-16T00:00:00+08:00",
+   "description": "2026年11月16日00:00在粤海校区立功门四层丢失一个蓝色校园卡，卡面照片一角有折痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100038",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "羽毛球拍",
+   "color": "红色",
+   "brand": "尤尼克斯",
+   "model": "SZ-羽291",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇文楼",
+    "floor": ""
+   },
+   "event_time": "2026-11-04T01:15:00+08:00",
+   "description": "2026年11月04日01:15在粤海校区汇文楼丢失一个红色尤尼克斯羽毛球拍，握把缠着白色手胶。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100039",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "黑色",
+   "brand": "金利来",
+   "model": "SZ-钱865",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "演会中心",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-05T04:00:00+08:00",
+   "description": "2026年11月05日04:00在粤海校区演会中心二层丢失一个黑色金利来钱包，内层夹着一张橙色卡片。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100040",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "",
+   "brand": "",
+   "model": "SZ-鼠680",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "元平体育馆",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-11T21:45:00+08:00",
+   "description": "2026年11月11日21:45在粤海校区元平体育馆一层丢失一个鼠标，底部脚贴磨损严重。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100041",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "深蓝色",
+   "brand": "OPPO",
+   "model": "OPPO-手477",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "聚翰斋",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-09T22:00:00+08:00",
+   "description": "2026年11月09日22:00在粤海校区聚翰斋四层丢失一个深蓝色OPPO手机，背面有一道浅划痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100042",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "计算器",
+   "color": "黑色",
+   "brand": "",
+   "model": "SZ-计161",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "下弦桥",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-13T05:15:00+08:00",
+   "description": "2026年11月13日05:15在丽湖校区下弦桥一层丢失一个黑色计算器，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100043",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "膳魔师",
+   "model": "SZ-保676",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "立业门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-15T18:15:00+08:00",
+   "description": "2026年11月15日18:15在粤海校区立业门一层丢失一个黑色膳魔师保温杯，杯身贴着圆形贴纸。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100044",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "阿迪达斯",
+   "model": "SZ-帽918",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "田径运动场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-13T19:15:00+08:00",
+   "description": "2026年11月13日19:15在粤海校区田径运动场三层丢失一个红色阿迪达斯帽子，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100045",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "SZ-校461",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "教学科研区",
+    "place": "守信楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-08T22:45:00+08:00",
+   "description": "2026年11月08日22:45在丽湖校区守信楼二层丢失一个蓝色深圳大学校园卡，卡面照片一角有折痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100046",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "迪卡侬",
+   "model": "SZ-跳255",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "演会中心",
+    "floor": ""
+   },
+   "event_time": "2026-11-02T21:30:00+08:00",
+   "description": "2026年11月02日21:30在粤海校区演会中心丢失一个蓝色迪卡侬跳绳，手柄带防滑纹。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100047",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "黑色",
+   "brand": "金利来",
+   "model": "SZ-钱975",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "风雨操场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-05T17:45:00+08:00",
+   "description": "2026年11月05日17:45在丽湖校区风雨操场一层丢失一个黑色金利来钱包，内层夹着一张橙色卡片。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100048",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "雷蛇",
+   "model": "SZ-鼠905",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-15T03:45:00+08:00",
+   "description": "2026年11月15日03:45在丽湖校区惟文门四层丢失一个黑色雷蛇鼠标，底部脚贴磨损严重。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100049",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "充电宝",
+   "color": "白色",
+   "brand": "罗马仕",
+   "model": "SZ-充610",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "和弦桥",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-17T05:30:00+08:00",
+   "description": "2026年11月17日05:30在丽湖校区和弦桥三层丢失一个白色罗马仕充电宝，侧面贴着一条防滑胶。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100050",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "蓝色",
+   "brand": "机械工业出版社",
+   "model": "SZ-教114",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "三角梅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-17T02:15:00+08:00",
+   "description": "2026年11月17日02:15在丽湖校区三角梅一层丢失一个蓝色机械工业出版社教材，扉页写着课程名。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100051",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "不锈钢色",
+   "brand": "象印",
+   "model": "SZ-保404",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "图书馆区",
+    "place": "汇典楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-17T19:30:00+08:00",
+   "description": "2026年11月17日19:30在粤海校区汇典楼四层丢失一个不锈钢色象印保温杯，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100052",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "外套",
+   "color": "藏青色",
+   "brand": "耐克",
+   "model": "SZ-外127",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "三角梅",
+    "floor": ""
+   },
+   "event_time": "2026-11-22T04:30:00+08:00",
+   "description": "2026年11月22日04:30在丽湖校区三角梅丢失一个藏青色耐克外套，袖口有明显磨损。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100053",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银372",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-05T02:00:00+08:00",
+   "description": "2026年11月05日02:00在丽湖校区至畅体育馆二层丢失一个蓝色中国银行银行卡，卡号后四位已磨损。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100054",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "李宁",
+   "model": "SZ-篮744",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "听荔餐厅",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-02T23:00:00+08:00",
+   "description": "2026年11月02日23:00在粤海校区听荔餐厅三层丢失一个橙色李宁篮球，球面写着院系简称。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100055",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "棕色",
+   "brand": "",
+   "model": "SZ-钱673",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "图书馆区",
+    "place": "汇智楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-21T05:00:00+08:00",
+   "description": "2026年11月21日05:00在粤海校区汇智楼二层丢失一个棕色钱包，内层夹着一张橙色卡片。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100056",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "充电线",
+   "color": "白色",
+   "brand": "",
+   "model": "SZ-充161",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "致艺楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-01T23:00:00+08:00",
+   "description": "2026年11月01日23:00在粤海校区致艺楼一层丢失一个白色充电线，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100057",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "深灰色",
+   "brand": "小米",
+   "model": "SZ-耳374",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "伐檀餐厅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-05T04:45:00+08:00",
+   "description": "2026年11月05日04:45在丽湖校区伐檀餐厅一层丢失一个深灰色小米耳机，充电盒盖内侧有细小磨痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100058",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "绿色",
+   "brand": "",
+   "model": "SZ-教758",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "风雨操场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-14T18:30:00+08:00",
+   "description": "2026年11月14日18:30在丽湖校区风雨操场三层丢失一个绿色教材，扉页写着课程名。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100059",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "白色",
+   "brand": "膳魔师",
+   "model": "SZ-保397",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "和弦桥",
+    "floor": ""
+   },
+   "event_time": "2026-11-06T00:30:00+08:00",
+   "description": "2026年11月06日00:30在丽湖校区和弦桥丢失一个白色膳魔师保温杯，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100060",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "外套",
+   "color": "黑色",
+   "brand": "优衣库",
+   "model": "SZ-外686",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "天人广场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-17T22:30:00+08:00",
+   "description": "2026年11月17日22:30在粤海校区天人广场三层丢失一个黑色优衣库外套，袖口有明显磨损。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100061",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "",
+   "brand": "",
+   "model": "SZ-银732",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "朝夕楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-01T17:30:00+08:00",
+   "description": "2026年11月01日17:30在粤海校区朝夕楼二层丢失一个银行卡，卡号后四位已磨损。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100062",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "",
+   "model": "SZ-跳333",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-16T19:45:00+08:00",
+   "description": "2026年11月16日19:45在丽湖校区至畅体育馆四层丢失一个蓝色跳绳，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100063",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-双943",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "启明楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-11T22:00:00+08:00",
+   "description": "2026年11月11日22:00在丽湖校区启明楼三层丢失一个黑色小米双肩包，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100064",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "雷蛇",
+   "model": "SZ-鼠392",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "凯风餐厅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-05T00:15:00+08:00",
+   "description": "2026年11月05日00:15在粤海校区凯风餐厅一层丢失一个黑色雷蛇鼠标，外观记不清了。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100065",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-耳924",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "风信子",
+    "floor": ""
+   },
+   "event_time": "2026-11-08T23:00:00+08:00",
+   "description": "2026年11月08日23:00在丽湖校区风信子丢失一个黑色小米耳机，充电盒盖内侧有细小磨痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100066",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "得力",
+   "model": "SZ-文802",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "文山湖",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-16T21:00:00+08:00",
+   "description": "2026年11月16日21:00在粤海校区文山湖三层丢失一个灰色得力文具袋，拉链头换过一次。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100067",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "膳魔师",
+   "model": "SZ-保880",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "致远门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-01T17:00:00+08:00",
+   "description": "2026年11月01日17:00在粤海校区致远门一层丢失一个黑色膳魔师保温杯，杯身贴着圆形贴纸。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100068",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "围巾",
+   "color": "米色",
+   "brand": "",
+   "model": "SZ-围559",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "伐檀餐厅",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-16T17:45:00+08:00",
+   "description": "2026年11月16日17:45在丽湖校区伐檀餐厅二层丢失一个米色围巾，末端带流苏。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100069",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "SZ-校754",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "荔山餐厅",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-19T19:00:00+08:00",
+   "description": "2026年11月19日19:00在粤海校区荔山餐厅二层丢失一个蓝色深圳大学校园卡，卡面照片一角有折痕。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100070",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "黑色",
+   "brand": "迪卡侬",
+   "model": "SZ-跳242",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "田径运动场",
+    "floor": ""
+   },
+   "event_time": "2026-11-22T01:15:00+08:00",
+   "description": "2026年11月22日01:15在粤海校区田径运动场丢失一个黑色迪卡侬跳绳，手柄带防滑纹。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "L100071",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "白色",
+   "brand": "Apple",
+   "model": "APPL-X000",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "风信子",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-07T19:00:00+08:00",
+   "description": "2026年11月07日19:00在丽湖校区风信子丢失一个白色Apple手机，背面有一道浅划痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100072",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "计算器",
+   "color": "白色",
+   "brand": "得力",
+   "model": "得力-X001",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "洗星湾",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-07T01:00:00+08:00",
+   "description": "2026年11月07日01:00在丽湖校区洗星湾丢失一个白色得力计算器，背面刻着姓名缩写，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100073",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "眼镜",
+   "color": "黑色",
+   "brand": "暴龙",
+   "model": "暴龙-X002",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "梧桐树",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-17T21:00:00+08:00",
+   "description": "2026年11月17日21:00在丽湖校区梧桐树丢失一个黑色暴龙眼镜，镜腿内侧印着型号，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100074",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "外套",
+   "color": "黑色",
+   "brand": "优衣库",
+   "model": "优衣库-X003",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇星楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-09T17:00:00+08:00",
+   "description": "2026年11月09日17:00在粤海校区汇星楼丢失一个黑色优衣库外套，袖口有明显磨损，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100075",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "深圳大学-X004",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "西苑宿舍区",
+    "floor": ""
+   },
+   "event_time": "2026-11-12T03:00:00+08:00",
+   "description": "2026年11月12日03:00在粤海校区西苑宿舍区丢失一个蓝色深圳大学校园卡，卡面照片一角有折痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100076",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "李宁",
+   "model": "李宁-X005",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "致理楼",
+    "floor": ""
+   },
+   "event_time": "2026-11-06T02:00:00+08:00",
+   "description": "2026年11月06日02:00在粤海校区致理楼丢失一个蓝色李宁跳绳，手柄带防滑纹，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100077",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "灰色",
+   "brand": "新秀丽",
+   "model": "新秀丽-X006",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "下弦桥",
+    "floor": ""
+   },
+   "event_time": "2026-11-11T02:00:00+08:00",
+   "description": "2026年11月11日02:00在丽湖校区下弦桥丢失一个灰色新秀丽双肩包，侧袋插着一把折叠伞，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100078",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "充电线",
+   "color": "白色",
+   "brand": "安克",
+   "model": "安克-X007",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "游泳馆",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-09T20:00:00+08:00",
+   "description": "2026年11月09日20:00在粤海校区游泳馆丢失一个白色安克充电线，接口处缠着胶带，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100079",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "黑色",
+   "brand": "华为",
+   "model": "华为-X008",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "伐木餐厅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-21T02:00:00+08:00",
+   "description": "2026年11月21日02:00在丽湖校区伐木餐厅丢失一个黑色华为手机，背面有一道浅划痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100080",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "蓝色",
+   "brand": "机械工业出版社",
+   "model": "机械工业-X009",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "进德广场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-15T19:00:00+08:00",
+   "description": "2026年11月15日19:00在丽湖校区进德广场丢失一个蓝色机械工业出版社教材，扉页写着课程名，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100081",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "雨伞",
+   "color": "藏青色",
+   "brand": "天堂伞",
+   "model": "天堂伞-X010",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "致理楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-22T05:00:00+08:00",
+   "description": "2026年11月22日05:00在粤海校区致理楼丢失一个藏青色天堂伞雨伞，伞柄是木纹的，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100082",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "围巾",
+   "color": "米色",
+   "brand": "无印良品",
+   "model": "无印良品-X011",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "石头坞",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-05T04:00:00+08:00",
+   "description": "2026年11月05日04:00在粤海校区石头坞丢失一个米色无印良品围巾，末端带流苏，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100083",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "深圳大学-X012",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "高尔夫球场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-03T20:00:00+08:00",
+   "description": "2026年11月03日20:00在粤海校区高尔夫球场丢失一个蓝色深圳大学校园卡，卡面照片一角有折痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100084",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "羽毛球拍",
+   "color": "黑色",
+   "brand": "李宁",
+   "model": "李宁-X013",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "伐檀餐厅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-06T20:00:00+08:00",
+   "description": "2026年11月06日20:00在丽湖校区伐檀餐厅丢失一个黑色李宁羽毛球拍，握把缠着白色手胶，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100085",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "行李箱",
+   "color": "黑色",
+   "brand": "新秀丽",
+   "model": "新秀丽-X014",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至快体育场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-06T21:00:00+08:00",
+   "description": "2026年11月06日21:00在丽湖校区至快体育场丢失一个黑色新秀丽行李箱，箱体贴着航空托运标签，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100086",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "水杯",
+   "color": "蓝色",
+   "brand": "乐扣",
+   "model": "乐扣-X015",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "梧桐树",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-11T23:00:00+08:00",
+   "description": "2026年11月11日23:00在丽湖校区梧桐树丢失一个蓝色乐扣水杯，杯盖边缘有咬痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100087",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "小米-X016",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟品门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-21T05:00:00+08:00",
+   "description": "2026年11月21日05:00在丽湖校区惟品门丢失一个黑色小米手机，背面有一道浅划痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100088",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "深蓝色",
+   "brand": "晨光",
+   "model": "晨光-X017",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "风雨操场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-15T19:00:00+08:00",
+   "description": "2026年11月15日19:00在丽湖校区风雨操场丢失一个深蓝色晨光文具袋，拉链头换过一次，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100089",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "不锈钢色",
+   "brand": "象印",
+   "model": "象印-X018",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "启明楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-21T01:00:00+08:00",
+   "description": "2026年11月21日01:00在丽湖校区启明楼丢失一个不锈钢色象印保温杯，杯身贴着圆形贴纸，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100090",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "黑色",
+   "brand": "耐克",
+   "model": "耐克-X019",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "杜鹃山",
+    "floor": ""
+   },
+   "event_time": "2026-11-06T19:00:00+08:00",
+   "description": "2026年11月06日19:00在粤海校区杜鹃山丢失一个黑色耐克帽子，正面有白色刺绣标志，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100091",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "深圳大学-X020",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "冬青树",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-03T22:00:00+08:00",
+   "description": "2026年11月03日22:00在丽湖校区冬青树丢失一个蓝色深圳大学校园卡，卡面照片一角有折痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100092",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "李宁",
+   "model": "李宁-X021",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "致远门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-15T17:00:00+08:00",
+   "description": "2026年11月15日17:00在粤海校区致远门丢失一个橙色李宁篮球，球面写着院系简称，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100093",
+   "type": "lost",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "棕色",
+   "brand": "稻草人",
+   "model": "稻草人-X022",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "梧桐树",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-11T22:00:00+08:00",
+   "description": "2026年11月11日22:00在丽湖校区梧桐树丢失一个棕色稻草人钱包，内层夹着一张橙色卡片，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100094",
+   "type": "lost",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "雷蛇",
+   "model": "雷蛇-X023",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "荔山餐厅",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-06T22:00:00+08:00",
+   "description": "2026年11月06日22:00在粤海校区荔山餐厅丢失一个黑色雷蛇鼠标，底部脚贴磨损严重，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100095",
+   "type": "lost",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "白色",
+   "brand": "Apple",
+   "model": "APPL-X024",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-16T02:00:00+08:00",
+   "description": "2026年11月16日02:00在丽湖校区至畅体育馆丢失一个白色Apple手机，背面有一道浅划痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100096",
+   "type": "lost",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "计算器",
+   "color": "白色",
+   "brand": "卡西欧",
+   "model": "卡西欧-X025",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "梧桐树",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-11T21:00:00+08:00",
+   "description": "2026年11月11日21:00在丽湖校区梧桐树丢失一个白色卡西欧计算器，背面刻着姓名缩写，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100097",
+   "type": "lost",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "眼镜",
+   "color": "玳瑁色",
+   "brand": "暴龙",
+   "model": "暴龙-X026",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟品门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-21T20:00:00+08:00",
+   "description": "2026年11月21日20:00在丽湖校区惟品门丢失一个玳瑁色暴龙眼镜，镜腿内侧印着型号，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100098",
+   "type": "lost",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "外套",
+   "color": "黑色",
+   "brand": "优衣库",
+   "model": "优衣库-X027",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "小球馆",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-04T05:00:00+08:00",
+   "description": "2026年11月04日05:00在粤海校区小球馆丢失一个黑色优衣库外套，袖口有明显磨损，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100099",
+   "type": "lost",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "深圳大学-X028",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文汇礼堂",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-16T05:00:00+08:00",
+   "description": "2026年11月16日05:00在丽湖校区文汇礼堂丢失一个蓝色深圳大学校园卡，卡面照片一角有折痕，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  },
+  {
+   "id": "L100100",
+   "type": "lost",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "李宁",
+   "model": "李宁-X029",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "听山餐厅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-17T20:00:00+08:00",
+   "description": "2026年11月17日20:00在粤海校区听山餐厅丢失一个蓝色李宁跳绳，手柄带防滑纹，至今没有找到。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "no_match": true
+  }
+ ],
+ "found_items": [
+  {
+   "id": "F100001",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "藏青色",
+   "brand": "小米",
+   "model": "SZ-双851",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "致理楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-02T15:36:00+08:00",
+   "description": "2026年11月02日15:36在粤海校区致理楼拾到一个藏青色小米双肩包，右侧挂着黄色小鸭挂饰，已交至服务台保管。",
+   "image_path": "images/experiment/bag_blue_side.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100002",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "雨伞",
+   "color": "黑色",
+   "brand": "天堂伞",
+   "model": "SZ-雨374",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "修业广场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-03T11:42:00+08:00",
+   "description": "2026年11月03日11:42在丽湖校区修业广场拾到一个黑色天堂伞伞具，伞柄是木纹，已交至服务台保管。",
+   "image_path": "images/experiment/umbrella_black_side.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100003",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "白色",
+   "brand": "膳魔师",
+   "model": "SZ-保298",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "听山餐厅",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-03T16:24:00+08:00",
+   "description": "2026年11月03日16:24在粤海校区听山餐厅拾到一个白色膳魔师保暖杯，杯身贴着橙色圆形贴纸，已交至服务台保管。",
+   "image_path": "images/experiment/bottle_white_side.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100004",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "深灰色",
+   "brand": "索尼",
+   "model": "SZ-耳909",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "演会中心",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-05T18:12:00+08:00",
+   "description": "2026年11月05日18:12在粤海校区演会中心拾到一个深灰色索尼耳麦，外观一般，已交至服务台保管。",
+   "image_path": "images/experiment/earphone_gray_side.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100005",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "棕色",
+   "brand": "稻草人",
+   "model": "SZ-钱503",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "启明楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-06T11:42:00+08:00",
+   "description": "2026年11月06日11:42在丽湖校区启明楼拾到一个棕色稻草人钱包，外观一般，已交至服务台保管。",
+   "image_path": "images/experiment/wallet_brown_side.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100006",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "耐克",
+   "model": "SZ-帽313",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟新门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-07T11:24:00+08:00",
+   "description": "2026年11月07日11:24在丽湖校区惟新门拾到一个红色耐克帽子，外观一般，已交至服务台保管。",
+   "image_path": "images/experiment/cap_red_side.png",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100007",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "行李箱",
+   "color": "黑色",
+   "brand": "美旅",
+   "model": "SZ-行960",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇紫楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-07T04:27:00+08:00",
+   "description": "2026年11月07日04:27在粤海校区汇紫楼拾到一个黑色美旅行李箱，箱体贴着航空托运标签，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100008",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "",
+   "brand": "罗技",
+   "model": "SZ-鼠927",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟新门",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-18T08:12:00+08:00",
+   "description": "2026年11月18日08:12在丽湖校区惟新门拾到一个罗技鼠标，底部脚贴磨损严重，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100009",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "笔记本电脑",
+   "color": "黑色",
+   "brand": "惠普",
+   "model": "SZ-笔111",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "教学科研区",
+    "place": "明理楼",
+    "floor": ""
+   },
+   "event_time": "2026-11-16T01:45:00+08:00",
+   "description": "2026年11月16日01:45在丽湖校区明理楼拾到一个黑色惠普手提电脑，掌托处留有贴纸痕迹，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100010",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "晨光",
+   "model": "SZ-文970",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文汇礼堂",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-08T04:39:00+08:00",
+   "description": "2026年11月08日04:39在丽湖校区文汇礼堂拾到一个灰色晨光文具袋，拉链头换过一次，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100011",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "不锈钢色",
+   "brand": "象印",
+   "model": "SZ-保741",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "一期图书馆",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-20T16:57:00+08:00",
+   "description": "2026年11月20日16:57在丽湖校区一期图书馆拾到一个不锈钢色象印保温杯，杯身贴着圆形贴纸，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100012",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "",
+   "brand": "耐克",
+   "model": "SZ-帽415",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "下弦桥",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-19T19:42:00+08:00",
+   "description": "2026年11月19日19:42在丽湖校区下弦桥拾到一个耐克帽子，正面有白色刺绣标志，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100013",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "SZ-校233",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "时光广场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-14T01:09:00+08:00",
+   "description": "2026年11月14日01:09在粤海校区时光广场拾到一个蓝色深圳大学学生卡，卡面照片一角有折痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100014",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "斯伯丁",
+   "model": "SZ-篮582",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "厚德广场",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-14T17:09:00+08:00",
+   "description": "2026年11月14日17:09在丽湖校区厚德广场拾到一个橙色斯伯丁篮球，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100015",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-双738",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "梧桐树",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-18T11:18:00+08:00",
+   "description": "2026年11月18日11:18在丽湖校区梧桐树拾到一个黑色小米背包，侧袋插着一把折叠伞，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100016",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "罗技",
+   "model": "SZ-鼠336",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇元楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-10T11:03:00+08:00",
+   "description": "2026年11月10日11:03在粤海校区汇元楼拾到一个黑色罗技鼠标，底部脚贴磨损严重，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100017",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "黑色",
+   "brand": "Apple",
+   "model": "APPL-耳159",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "南区宿舍",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-04T15:57:00+08:00",
+   "description": "2026年11月04日15:57在粤海校区南区宿舍拾到一个黑色Apple耳麦，充电盒盖内侧有细小磨痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100018",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "绿色",
+   "brand": "高等教育出版社",
+   "model": "SZ-教953",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-08T17:45:00+08:00",
+   "description": "2026年11月08日17:45在丽湖校区惟文门拾到一个绿色高等教育出版社教材，扉页写着课程名，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100019",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "哈尔斯",
+   "model": "SZ-保584",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文汇礼堂",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-08T16:36:00+08:00",
+   "description": "2026年11月08日16:36在丽湖校区文汇礼堂拾到一个黑色哈尔斯保温杯，杯身贴着圆形贴纸，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100020",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "",
+   "brand": "耐克",
+   "model": "SZ-帽893",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "游泳池",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-12T05:48:00+08:00",
+   "description": "2026年11月12日05:48在丽湖校区游泳池拾到一个耐克帽子，正面有白色刺绣标志，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100021",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银934",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文韬楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-16T13:51:00+08:00",
+   "description": "2026年11月16日13:51在丽湖校区文韬楼拾到一个蓝色中国银行银行卡，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100022",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "李宁",
+   "model": "SZ-跳987",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇紫楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-16T04:39:00+08:00",
+   "description": "2026年11月16日04:39在粤海校区汇紫楼拾到一个蓝色李宁跳绳，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100023",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "行李箱",
+   "color": "",
+   "brand": "新秀丽",
+   "model": "SZ-行546",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "朝夕楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-03T04:39:00+08:00",
+   "description": "2026年11月03日04:39在粤海校区朝夕楼拾到一个新秀丽行李箱，箱体贴着航空托运标签，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100024",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "充电线",
+   "color": "黑色",
+   "brand": "绿联",
+   "model": "SZ-充889",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "采葛餐厅",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-12T21:54:00+08:00",
+   "description": "2026年11月12日21:54在丽湖校区采葛餐厅拾到一个黑色绿联充电线，接口处缠着胶带，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100025",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "笔记本电脑",
+   "color": "银灰色",
+   "brand": "惠普",
+   "model": "SZ-笔956",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "杜鹃山",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-11T10:03:00+08:00",
+   "description": "2026年11月11日10:03在粤海校区杜鹃山拾到一个银灰色惠普手提电脑，掌托处留有贴纸痕迹，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100026",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "得力",
+   "model": "SZ-文344",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "至月岭",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-23T16:36:00+08:00",
+   "description": "2026年11月23日16:36在丽湖校区至月岭拾到一个灰色得力文具袋，拉链头换过一次，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100027",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "雨伞",
+   "color": "黑色",
+   "brand": "天堂伞",
+   "model": "SZ-雨317",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇文楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-22T20:27:00+08:00",
+   "description": "2026年11月22日20:27在粤海校区汇文楼拾到一个黑色天堂伞雨伞，伞柄是木纹，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100028",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "阿迪达斯",
+   "model": "SZ-帽254",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "图书馆区",
+    "place": "汇典楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-03T17:12:00+08:00",
+   "description": "2026年11月03日17:12在粤海校区汇典楼拾到一个红色阿迪达斯帽子，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100029",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银866",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "山楂树",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-23T05:54:00+08:00",
+   "description": "2026年11月23日05:54在丽湖校区山楂树拾到一个蓝色中国银行银行卡，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100030",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "李宁",
+   "model": "SZ-篮752",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "时光广场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-19T11:30:00+08:00",
+   "description": "2026年11月19日11:30在粤海校区时光广场拾到一个橙色李宁篮球，球面写着院系简称，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100031",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "黑色",
+   "brand": "金利来",
+   "model": "SZ-钱779",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "教学科研区",
+    "place": "明律楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-08T21:51:00+08:00",
+   "description": "2026年11月08日21:51在丽湖校区明律楼拾到一个黑色金利来钱夹，内层夹着一张橙色卡片，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100032",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "白色",
+   "brand": "雷蛇",
+   "model": "SZ-鼠554",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "修业广场",
+    "floor": ""
+   },
+   "event_time": "2026-11-03T17:27:00+08:00",
+   "description": "2026年11月03日17:27在丽湖校区修业广场拾到一个白色雷蛇鼠标，底部脚贴磨损严重，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100033",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-手539",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-22T18:36:00+08:00",
+   "description": "2026年11月22日18:36在丽湖校区惟文门拾到一个黑色小米手机，背面有一道浅划痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100034",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "得力",
+   "model": "SZ-文297",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": ""
+   },
+   "event_time": "2026-11-09T11:45:00+08:00",
+   "description": "2026年11月09日11:45在丽湖校区惟文门拾到一个灰色得力文具袋，拉链头换过一次，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100035",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "象印",
+   "model": "SZ-保577",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "立功门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-05T09:06:00+08:00",
+   "description": "2026年11月05日09:06在粤海校区立功门拾到一个黑色象印保暖杯，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100036",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "围巾",
+   "color": "灰色",
+   "brand": "无印良品",
+   "model": "SZ-围881",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文韬楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-06T09:51:00+08:00",
+   "description": "2026年11月06日09:51在丽湖校区文韬楼拾到一个灰色无印良品围巾，末端带流苏，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100037",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "SZ-校631",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "立功门",
+    "floor": ""
+   },
+   "event_time": "2026-11-17T03:12:00+08:00",
+   "description": "2026年11月17日03:12在粤海校区立功门拾到一个蓝色深圳大学学生卡，卡面照片一角有折痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100038",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "羽毛球拍",
+   "color": "红色",
+   "brand": "尤尼克斯",
+   "model": "SZ-羽291",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇文楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-05T04:09:00+08:00",
+   "description": "2026年11月05日04:09在粤海校区汇文楼拾到一个红色尤尼克斯羽拍，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100039",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "黑色",
+   "brand": "金利来",
+   "model": "SZ-钱865",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "伐檀餐厅",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-07T18:24:00+08:00",
+   "description": "2026年11月07日18:24在丽湖校区伐檀餐厅拾到一个黑色金利来钱包，内层夹着一张橙色卡片，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100040",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "白色",
+   "brand": "雷蛇",
+   "model": "SZ-鼠680",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "元平体育馆",
+    "floor": ""
+   },
+   "event_time": "2026-11-14T21:03:00+08:00",
+   "description": "2026年11月14日21:03在粤海校区元平体育馆拾到一个白色雷蛇鼠标，底部脚贴磨损严重，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100041",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "手机",
+   "color": "深蓝色",
+   "brand": "OPPO",
+   "model": "OPPO-手477",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "图书馆区",
+    "place": "汇典楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-13T21:42:00+08:00",
+   "description": "2026年11月13日21:42在粤海校区汇典楼拾到一个深蓝色OPPO手机，背面有一道浅划痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100042",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "计算器",
+   "color": "黑色",
+   "brand": "卡西欧",
+   "model": "SZ-计161",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "一期图书馆",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-16T01:27:00+08:00",
+   "description": "2026年11月16日01:27在丽湖校区一期图书馆拾到一个黑色卡西欧计算器，背面刻着姓名缩写，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100043",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "膳魔师",
+   "model": "SZ-保676",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "立业门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-17T19:33:00+08:00",
+   "description": "2026年11月17日19:33在粤海校区立业门拾到一个黑色膳魔师保暖杯，杯身贴着圆形贴纸，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100044",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "阿迪达斯",
+   "model": "SZ-帽918",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "时光广场",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-15T21:15:00+08:00",
+   "description": "2026年11月15日21:15在粤海校区时光广场拾到一个红色阿迪达斯帽子，正面有白色刺绣标志，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100045",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "SZ-校461",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "教学科研区",
+    "place": "守信楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-09T11:33:00+08:00",
+   "description": "2026年11月09日11:33在丽湖校区守信楼拾到一个蓝色深圳大学学生卡，卡面照片一角有折痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100046",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "迪卡侬",
+   "model": "SZ-跳255",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "进德广场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-04T02:12:00+08:00",
+   "description": "2026年11月04日02:12在丽湖校区进德广场拾到一个蓝色迪卡侬跳绳，手柄带防滑纹，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100047",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "黑色",
+   "brand": "金利来",
+   "model": "SZ-钱975",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "风雨操场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-08T14:51:00+08:00",
+   "description": "2026年11月08日14:51在丽湖校区风雨操场拾到一个黑色金利来钱包，外观一般，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100048",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "雷蛇",
+   "model": "SZ-鼠905",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-17T15:33:00+08:00",
+   "description": "2026年11月17日15:33在丽湖校区惟文门拾到一个黑色雷蛇鼠标，底部脚贴磨损严重，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100049",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "充电宝",
+   "color": "白色",
+   "brand": "罗马仕",
+   "model": "SZ-充610",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "和弦桥",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-17T13:24:00+08:00",
+   "description": "2026年11月17日13:24在丽湖校区和弦桥拾到一个白色罗马仕充电宝，侧面贴着一条防滑胶，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100050",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "蓝色",
+   "brand": "机械工业出版社",
+   "model": "SZ-教114",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "三角梅",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-19T23:27:00+08:00",
+   "description": "2026年11月19日23:27在丽湖校区三角梅拾到一个蓝色机械工业出版社教材，扉页写着课程名，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100051",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "不锈钢色",
+   "brand": "象印",
+   "model": "SZ-保404",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "星空广场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-22T12:12:00+08:00",
+   "description": "2026年11月22日12:12在粤海校区星空广场拾到一个不锈钢色象印保暖杯，杯身贴着圆形贴纸，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100052",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "外套",
+   "color": "藏青色",
+   "brand": "耐克",
+   "model": "SZ-外127",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "修业广场",
+    "floor": ""
+   },
+   "event_time": "2026-11-24T05:18:00+08:00",
+   "description": "2026年11月24日05:18在丽湖校区修业广场拾到一个藏青色耐克外套，袖口有明显磨损，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100053",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银372",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": ""
+   },
+   "event_time": "2026-11-07T23:36:00+08:00",
+   "description": "2026年11月07日23:36在丽湖校区至畅体育馆拾到一个蓝色中国银行银行卡，卡号后四位已磨损，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100054",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "李宁",
+   "model": "SZ-篮744",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "听荔餐厅",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-04T00:18:00+08:00",
+   "description": "2026年11月04日00:18在粤海校区听荔餐厅拾到一个橙色李宁篮球，球面写着院系简称，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100055",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "棕色",
+   "brand": "金利来",
+   "model": "SZ-钱673",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "山楂树",
+    "floor": ""
+   },
+   "event_time": "2026-11-21T21:54:00+08:00",
+   "description": "2026年11月21日21:54在丽湖校区山楂树拾到一个棕色金利来钱包，内层夹着一张橙色卡片，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100056",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "充电线",
+   "color": "",
+   "brand": "安克",
+   "model": "SZ-充161",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "致艺楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-02T12:18:00+08:00",
+   "description": "2026年11月02日12:18在粤海校区致艺楼拾到一个安克充电线，接口处缠着胶带，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100057",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "深灰色",
+   "brand": "小米",
+   "model": "SZ-耳374",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "伐檀餐厅",
+    "floor": ""
+   },
+   "event_time": "2026-11-06T16:33:00+08:00",
+   "description": "2026年11月06日16:33在丽湖校区伐檀餐厅拾到一个深灰色小米耳麦，充电盒盖内侧有细小磨痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100058",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "绿色",
+   "brand": "机械工业出版社",
+   "model": "SZ-教758",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "风雨操场",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-16T06:24:00+08:00",
+   "description": "2026年11月16日06:24在丽湖校区风雨操场拾到一个绿色机械工业出版社教材，扉页写着课程名，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100059",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "白色",
+   "brand": "膳魔师",
+   "model": "SZ-保397",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "和弦桥",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-08T20:00:00+08:00",
+   "description": "2026年11月08日20:00在丽湖校区和弦桥拾到一个白色膳魔师保温杯，杯身贴着圆形贴纸，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100060",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "外套",
+   "color": "黑色",
+   "brand": "优衣库",
+   "model": "SZ-外686",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "天人广场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-20T16:12:00+08:00",
+   "description": "2026年11月20日16:12在粤海校区天人广场拾到一个黑色优衣库外套，袖口有明显磨损，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100061",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "金色",
+   "brand": "招商银行",
+   "model": "SZ-银732",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "听荔餐厅",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-04T21:36:00+08:00",
+   "description": "2026年11月04日21:36在粤海校区听荔餐厅拾到一个金色招商银行银行卡，卡号后四位已磨损，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100062",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "李宁",
+   "model": "SZ-跳333",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-17T02:39:00+08:00",
+   "description": "2026年11月17日02:39在丽湖校区至畅体育馆拾到一个蓝色李宁跳绳，手柄带防滑纹，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100063",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-双943",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇元楼",
+    "floor": ""
+   },
+   "event_time": "2026-11-13T09:12:00+08:00",
+   "description": "2026年11月13日09:12在粤海校区汇元楼拾到一个黑色小米背包，侧袋插着一把折叠伞，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100064",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "",
+   "brand": "雷蛇",
+   "model": "SZ-鼠392",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "凯风餐厅",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-06T22:03:00+08:00",
+   "description": "2026年11月06日22:03在粤海校区凯风餐厅拾到一个雷蛇鼠标，底部脚贴磨损严重，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100065",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-耳924",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "冬青树",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-11T20:00:00+08:00",
+   "description": "2026年11月11日20:00在丽湖校区冬青树拾到一个黑色小米耳机，充电盒盖内侧有细小磨痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100066",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "得力",
+   "model": "SZ-文802",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "文山湖",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-18T02:06:00+08:00",
+   "description": "2026年11月18日02:06在粤海校区文山湖拾到一个灰色得力文具袋，拉链头换过一次，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100067",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "膳魔师",
+   "model": "SZ-保880",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "致远门",
+    "floor": ""
+   },
+   "event_time": "2026-11-03T01:24:00+08:00",
+   "description": "2026年11月03日01:24在粤海校区致远门拾到一个黑色膳魔师保暖杯，杯身贴着圆形贴纸，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100068",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "围巾",
+   "color": "米色",
+   "brand": "优衣库",
+   "model": "SZ-围559",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "采薇餐厅",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-18T23:51:00+08:00",
+   "description": "2026年11月18日23:51在丽湖校区采薇餐厅拾到一个米色优衣库围巾，末端带流苏，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100069",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "",
+   "brand": "深圳大学",
+   "model": "SZ-校754",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "荔山餐厅",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-21T09:36:00+08:00",
+   "description": "2026年11月21日09:36在粤海校区荔山餐厅拾到一个深圳大学校园卡，卡面照片一角有折痕，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100070",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "黑色",
+   "brand": "迪卡侬",
+   "model": "SZ-跳242",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "田径运动场",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-24T03:33:00+08:00",
+   "description": "2026年11月24日03:33在粤海校区田径运动场拾到一个黑色迪卡侬跳绳，手柄带防滑纹，已交至服务台保管。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息"
+  },
+  {
+   "id": "F100071",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "藏青色",
+   "brand": "小米",
+   "model": "SZ-双851",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "致理楼",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-02T16:06:00+08:00",
+   "description": "2026年11月02日16:06在粤海校区致理楼拾到一个藏青色小米双肩包，肩带处缝着一块白色布贴，已交至服务处。",
+   "image_path": "images/experiment/bag_blue_twin_side.png",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100001"
+  },
+  {
+   "id": "F100072",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "雨伞",
+   "color": "黑色",
+   "brand": "天堂伞",
+   "model": "SZ-雨374",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟理门",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-04T20:00:00+08:00",
+   "description": "2026年11月04日20:00在丽湖校区惟理门拾到一个黑色天堂伞雨伞，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100002"
+  },
+  {
+   "id": "F100073",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "白色",
+   "brand": "膳魔师",
+   "model": "SZ-保298",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "听山餐厅",
+    "floor": ""
+   },
+   "event_time": "2026-11-03T17:24:00+08:00",
+   "description": "2026年11月03日17:24在粤海校区听山餐厅拾到一个白色膳魔师保温杯，杯身贴着蓝色星球贴纸，已交至服务处。",
+   "image_path": "images/experiment/bottle_white_twin_side.png",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100003"
+  },
+  {
+   "id": "F100074",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "深灰色",
+   "brand": "索尼",
+   "model": "SZ-耳909",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "景观与公共区",
+    "place": "天人广场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-07T18:00:00+08:00",
+   "description": "2026年11月07日18:00在粤海校区天人广场拾到一个深灰色索尼耳机，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100004"
+  },
+  {
+   "id": "F100075",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "钱包",
+   "color": "棕色",
+   "brand": "稻草人",
+   "model": "SZ-钱503",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "进德广场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-08T12:00:00+08:00",
+   "description": "2026年11月08日12:00在丽湖校区进德广场拾到一个棕色稻草人钱包，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100005"
+  },
+  {
+   "id": "F100076",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "耐克",
+   "model": "SZ-帽313",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "厚德广场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-09T18:00:00+08:00",
+   "description": "2026年11月09日18:00在丽湖校区厚德广场拾到一个红色耐克帽子，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100006"
+  },
+  {
+   "id": "F100077",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "行李箱",
+   "color": "黑色",
+   "brand": "美旅",
+   "model": "SZ-行960",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟文门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-06T08:45:00+08:00",
+   "description": "2026年11月06日08:45在丽湖校区惟文门拾到一个黑色美旅行李箱，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100007"
+  },
+  {
+   "id": "F100078",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "罗技",
+   "model": "SZ-鼠927",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "田径运动场",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-17T19:00:00+08:00",
+   "description": "2026年11月17日19:00在粤海校区田径运动场拾到一个黑色罗技鼠标，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100008"
+  },
+  {
+   "id": "F100079",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "笔记本电脑",
+   "color": "黑色",
+   "brand": "惠普",
+   "model": "SZ-笔111",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "校门区",
+    "place": "惟理门",
+    "floor": ""
+   },
+   "event_time": "2026-11-17T23:45:00+08:00",
+   "description": "2026年11月17日23:45在丽湖校区惟理门拾到一个黑色惠普笔记本电脑，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100009"
+  },
+  {
+   "id": "F100080",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "晨光",
+   "model": "SZ-文970",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "上弦桥",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-08T00:15:00+08:00",
+   "description": "2026年11月08日00:15在丽湖校区上弦桥拾到一个灰色晨光文具袋，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100010"
+  },
+  {
+   "id": "F100081",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "不锈钢色",
+   "brand": "象印",
+   "model": "SZ-保741",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-22T01:45:00+08:00",
+   "description": "2026年11月22日01:45在丽湖校区至畅体育馆拾到一个不锈钢色象印保温杯，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100011"
+  },
+  {
+   "id": "F100082",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "耐克",
+   "model": "SZ-帽415",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "游泳馆",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-21T05:30:00+08:00",
+   "description": "2026年11月21日05:30在粤海校区游泳馆拾到一个红色耐克帽子，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100012"
+  },
+  {
+   "id": "F100083",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "校园卡",
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "model": "SZ-校233",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "餐饮区",
+    "place": "凯风餐厅",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-14T03:15:00+08:00",
+   "description": "2026年11月14日03:15在粤海校区凯风餐厅拾到一个蓝色深圳大学校园卡，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100013"
+  },
+  {
+   "id": "F100084",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "斯伯丁",
+   "model": "SZ-篮582",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "图书馆区",
+    "place": "一期图书馆",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-12T20:45:00+08:00",
+   "description": "2026年11月12日20:45在丽湖校区一期图书馆拾到一个橙色斯伯丁篮球，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100014"
+  },
+  {
+   "id": "F100085",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "双肩包",
+   "color": "黑色",
+   "brand": "小米",
+   "model": "SZ-双738",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "采葛餐厅",
+    "floor": ""
+   },
+   "event_time": "2026-11-19T01:30:00+08:00",
+   "description": "2026年11月19日01:30在丽湖校区采葛餐厅拾到一个黑色小米双肩包，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100015"
+  },
+  {
+   "id": "F100086",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "鼠标",
+   "color": "黑色",
+   "brand": "罗技",
+   "model": "SZ-鼠336",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "景观与公共区",
+    "place": "进德广场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-10T21:15:00+08:00",
+   "description": "2026年11月10日21:15在丽湖校区进德广场拾到一个黑色罗技鼠标，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100016"
+  },
+  {
+   "id": "F100087",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "耳机",
+   "color": "黑色",
+   "brand": "Apple",
+   "model": "APPL-耳159",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇德楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-07T06:45:00+08:00",
+   "description": "2026年11月07日06:45在粤海校区汇德楼拾到一个黑色Apple耳机，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100017"
+  },
+  {
+   "id": "F100088",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "教材",
+   "color": "绿色",
+   "brand": "高等教育出版社",
+   "model": "SZ-教953",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "胡杨林",
+    "floor": ""
+   },
+   "event_time": "2026-11-07T03:15:00+08:00",
+   "description": "2026年11月07日03:15在丽湖校区胡杨林拾到一个绿色高等教育出版社教材，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100018"
+  },
+  {
+   "id": "F100089",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "保温杯",
+   "color": "黑色",
+   "brand": "哈尔斯",
+   "model": "SZ-保584",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "游泳池",
+    "floor": ""
+   },
+   "event_time": "2026-11-07T00:00:00+08:00",
+   "description": "2026年11月07日00:00在丽湖校区游泳池拾到一个黑色哈尔斯保温杯，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100019"
+  },
+  {
+   "id": "F100090",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "耐克",
+   "model": "SZ-帽893",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "二期生活区",
+    "place": "冬青树",
+    "floor": ""
+   },
+   "event_time": "2026-11-14T19:30:00+08:00",
+   "description": "2026年11月14日19:30在丽湖校区冬青树拾到一个红色耐克帽子，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100020"
+  },
+  {
+   "id": "F100091",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银934",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "学生生活区",
+    "place": "聚翰斋",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-17T09:15:00+08:00",
+   "description": "2026年11月17日09:15在粤海校区聚翰斋拾到一个蓝色中国银行银行卡，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100021"
+  },
+  {
+   "id": "F100092",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "跳绳",
+   "color": "蓝色",
+   "brand": "李宁",
+   "model": "SZ-跳987",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇文楼",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-16T09:15:00+08:00",
+   "description": "2026年11月16日09:15在粤海校区汇文楼拾到一个蓝色李宁跳绳，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100022"
+  },
+  {
+   "id": "F100093",
+   "type": "found",
+   "status": "open",
+   "category": "箱包",
+   "subcategory": "行李箱",
+   "color": "黑色",
+   "brand": "新秀丽",
+   "model": "SZ-行546",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "一期生活区",
+    "place": "采葛餐厅",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-03T23:45:00+08:00",
+   "description": "2026年11月03日23:45在丽湖校区采葛餐厅拾到一个黑色新秀丽行李箱，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100023"
+  },
+  {
+   "id": "F100094",
+   "type": "found",
+   "status": "open",
+   "category": "其他物品",
+   "subcategory": "充电线",
+   "color": "黑色",
+   "brand": "绿联",
+   "model": "SZ-充889",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "公共服务区",
+    "place": "文汇礼堂",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-14T00:30:00+08:00",
+   "description": "2026年11月14日00:30在丽湖校区文汇礼堂拾到一个黑色绿联充电线，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100024"
+  },
+  {
+   "id": "F100095",
+   "type": "found",
+   "status": "open",
+   "category": "电子产品",
+   "subcategory": "笔记本电脑",
+   "color": "银灰色",
+   "brand": "惠普",
+   "model": "SZ-笔956",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-10T22:45:00+08:00",
+   "description": "2026年11月10日22:45在丽湖校区至畅体育馆拾到一个银灰色惠普笔记本电脑，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100025"
+  },
+  {
+   "id": "F100096",
+   "type": "found",
+   "status": "open",
+   "category": "学习用品",
+   "subcategory": "文具袋",
+   "color": "灰色",
+   "brand": "得力",
+   "model": "SZ-文344",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "运动区",
+    "place": "高尔夫球场",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-23T03:00:00+08:00",
+   "description": "2026年11月23日03:00在粤海校区高尔夫球场拾到一个灰色得力文具袋，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100026"
+  },
+  {
+   "id": "F100097",
+   "type": "found",
+   "status": "open",
+   "category": "生活用品",
+   "subcategory": "雨伞",
+   "color": "黑色",
+   "brand": "天堂伞",
+   "model": "SZ-雨317",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇德楼",
+    "floor": "三层"
+   },
+   "event_time": "2026-11-20T05:45:00+08:00",
+   "description": "2026年11月20日05:45在粤海校区汇德楼拾到一个黑色天堂伞雨伞，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100027"
+  },
+  {
+   "id": "F100098",
+   "type": "found",
+   "status": "open",
+   "category": "衣物饰品",
+   "subcategory": "帽子",
+   "color": "红色",
+   "brand": "阿迪达斯",
+   "model": "SZ-帽254",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "教学区",
+    "place": "汇元楼",
+    "floor": "二层"
+   },
+   "event_time": "2026-11-06T08:00:00+08:00",
+   "description": "2026年11月06日08:00在粤海校区汇元楼拾到一个红色阿迪达斯帽子，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100028"
+  },
+  {
+   "id": "F100099",
+   "type": "found",
+   "status": "open",
+   "category": "证件卡片",
+   "subcategory": "银行卡",
+   "color": "蓝色",
+   "brand": "中国银行",
+   "model": "SZ-银866",
+   "location": {
+    "campus": "丽湖校区",
+    "zone": "运动区",
+    "place": "至畅体育馆",
+    "floor": "一层"
+   },
+   "event_time": "2026-11-22T06:00:00+08:00",
+   "description": "2026年11月22日06:00在丽湖校区至畅体育馆拾到一个蓝色中国银行银行卡，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100029"
+  },
+  {
+   "id": "F100100",
+   "type": "found",
+   "status": "open",
+   "category": "体育用品",
+   "subcategory": "篮球",
+   "color": "橙色",
+   "brand": "李宁",
+   "model": "SZ-篮752",
+   "location": {
+    "campus": "粤海校区",
+    "zone": "校门区",
+    "place": "立言门",
+    "floor": "四层"
+   },
+   "event_time": "2026-11-21T19:00:00+08:00",
+   "description": "2026年11月21日19:00在粤海校区立言门拾到一个橙色李宁篮球，外观与描述略有差异，已交至服务处。",
+   "image_path": "",
+   "data_label": "模拟数据-非真实师生信息",
+   "distractor_of": "L100030"
+  }
+ ],
+ "labels": [
+  {
+   "lost_id": "L100001",
+   "found_id": "F100001",
+   "template": {
+    "category": "箱包",
+    "subcategory": "双肩包",
+    "color": "藏青色",
+    "brand": "小米",
+    "model": "SZ-双851"
+   },
+   "time_delta_hours": 29.6,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "bag_blue"
+  },
+  {
+   "lost_id": "L100002",
+   "found_id": "F100002",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "雨伞",
+    "color": "黑色",
+    "brand": "天堂伞",
+    "model": "SZ-雨374"
+   },
+   "time_delta_hours": 21.7,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "umbrella_black"
+  },
+  {
+   "lost_id": "L100003",
+   "found_id": "F100003",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "白色",
+    "brand": "膳魔师",
+    "model": "SZ-保298"
+   },
+   "time_delta_hours": 1.4,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "bottle_white"
+  },
+  {
+   "lost_id": "L100004",
+   "found_id": "F100004",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "深灰色",
+    "brand": "索尼",
+    "model": "SZ-耳909"
+   },
+   "time_delta_hours": 28.2,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "earphone_gray"
+  },
+  {
+   "lost_id": "L100005",
+   "found_id": "F100005",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "棕色",
+    "brand": "稻草人",
+    "model": "SZ-钱503"
+   },
+   "time_delta_hours": 26.7,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "wallet_brown"
+  },
+  {
+   "lost_id": "L100006",
+   "found_id": "F100006",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "耐克",
+    "model": "SZ-帽313"
+   },
+   "time_delta_hours": 18.4,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "cap_red"
+  },
+  {
+   "lost_id": "L100007",
+   "found_id": "F100007",
+   "template": {
+    "category": "箱包",
+    "subcategory": "行李箱",
+    "color": "黑色",
+    "brand": "美旅",
+    "model": "SZ-行960"
+   },
+   "time_delta_hours": 95.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100008",
+   "found_id": "F100008",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "罗技",
+    "model": "SZ-鼠927"
+   },
+   "time_delta_hours": 86.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100009",
+   "found_id": "F100009",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "笔记本电脑",
+    "color": "黑色",
+    "brand": "惠普",
+    "model": "SZ-笔111"
+   },
+   "time_delta_hours": 6.0,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100010",
+   "found_id": "F100010",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "晨光",
+    "model": "SZ-文970"
+   },
+   "time_delta_hours": 56.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100011",
+   "found_id": "F100011",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "不锈钢色",
+    "brand": "象印",
+    "model": "SZ-保741"
+   },
+   "time_delta_hours": 17.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100012",
+   "found_id": "F100012",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "耐克",
+    "model": "SZ-帽415"
+   },
+   "time_delta_hours": 39.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100013",
+   "found_id": "F100013",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校233"
+   },
+   "time_delta_hours": 51.9,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100014",
+   "found_id": "F100014",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "篮球",
+    "color": "橙色",
+    "brand": "斯伯丁",
+    "model": "SZ-篮582"
+   },
+   "time_delta_hours": 71.4,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100015",
+   "found_id": "F100015",
+   "template": {
+    "category": "箱包",
+    "subcategory": "双肩包",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-双738"
+   },
+   "time_delta_hours": 35.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100016",
+   "found_id": "F100016",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "罗技",
+    "model": "SZ-鼠336"
+   },
+   "time_delta_hours": 63.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100017",
+   "found_id": "F100017",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "黑色",
+    "brand": "Apple",
+    "model": "APPL-耳159"
+   },
+   "time_delta_hours": 15.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100018",
+   "found_id": "F100018",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "教材",
+    "color": "绿色",
+    "brand": "高等教育出版社",
+    "model": "SZ-教953"
+   },
+   "time_delta_hours": 64.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100019",
+   "found_id": "F100019",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "哈尔斯",
+    "model": "SZ-保584"
+   },
+   "time_delta_hours": 92.6,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100020",
+   "found_id": "F100020",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "耐克",
+    "model": "SZ-帽893"
+   },
+   "time_delta_hours": 12.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100021",
+   "found_id": "F100021",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "蓝色",
+    "brand": "中国银行",
+    "model": "SZ-银934"
+   },
+   "time_delta_hours": 56.6,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100022",
+   "found_id": "F100022",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "蓝色",
+    "brand": "李宁",
+    "model": "SZ-跳987"
+   },
+   "time_delta_hours": 48.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100023",
+   "found_id": "F100023",
+   "template": {
+    "category": "箱包",
+    "subcategory": "行李箱",
+    "color": "黑色",
+    "brand": "新秀丽",
+    "model": "SZ-行546"
+   },
+   "time_delta_hours": 5.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100024",
+   "found_id": "F100024",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "充电线",
+    "color": "黑色",
+    "brand": "绿联",
+    "model": "SZ-充889"
+   },
+   "time_delta_hours": 46.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100025",
+   "found_id": "F100025",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "笔记本电脑",
+    "color": "银灰色",
+    "brand": "惠普",
+    "model": "SZ-笔956"
+   },
+   "time_delta_hours": 61.3,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100026",
+   "found_id": "F100026",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "得力",
+    "model": "SZ-文344"
+   },
+   "time_delta_hours": 41.6,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100027",
+   "found_id": "F100027",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "雨伞",
+    "color": "黑色",
+    "brand": "天堂伞",
+    "model": "SZ-雨317"
+   },
+   "time_delta_hours": 112.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100028",
+   "found_id": "F100028",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "阿迪达斯",
+    "model": "SZ-帽254"
+   },
+   "time_delta_hours": 14.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100029",
+   "found_id": "F100029",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "蓝色",
+    "brand": "中国银行",
+    "model": "SZ-银866"
+   },
+   "time_delta_hours": 73.9,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100030",
+   "found_id": "F100030",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "篮球",
+    "color": "橙色",
+    "brand": "李宁",
+    "model": "SZ-篮752"
+   },
+   "time_delta_hours": 17.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100031",
+   "found_id": "F100031",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "黑色",
+    "brand": "金利来",
+    "model": "SZ-钱779"
+   },
+   "time_delta_hours": 51.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100032",
+   "found_id": "F100032",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "白色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠554"
+   },
+   "time_delta_hours": 11.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100033",
+   "found_id": "F100033",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-手539"
+   },
+   "time_delta_hours": 13.6,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100034",
+   "found_id": "F100034",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "得力",
+    "model": "SZ-文297"
+   },
+   "time_delta_hours": 10.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100035",
+   "found_id": "F100035",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "象印",
+    "model": "SZ-保577"
+   },
+   "time_delta_hours": 16.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100036",
+   "found_id": "F100036",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "围巾",
+    "color": "灰色",
+    "brand": "无印良品",
+    "model": "SZ-围881"
+   },
+   "time_delta_hours": 63.1,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100037",
+   "found_id": "F100037",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校631"
+   },
+   "time_delta_hours": 27.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100038",
+   "found_id": "F100038",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "羽毛球拍",
+    "color": "红色",
+    "brand": "尤尼克斯",
+    "model": "SZ-羽291"
+   },
+   "time_delta_hours": 26.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100039",
+   "found_id": "F100039",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "黑色",
+    "brand": "金利来",
+    "model": "SZ-钱865"
+   },
+   "time_delta_hours": 62.4,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100040",
+   "found_id": "F100040",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "白色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠680"
+   },
+   "time_delta_hours": 71.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100041",
+   "found_id": "F100041",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "深蓝色",
+    "brand": "OPPO",
+    "model": "OPPO-手477"
+   },
+   "time_delta_hours": 95.7,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100042",
+   "found_id": "F100042",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "计算器",
+    "color": "黑色",
+    "brand": "卡西欧",
+    "model": "SZ-计161"
+   },
+   "time_delta_hours": 68.2,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100043",
+   "found_id": "F100043",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "膳魔师",
+    "model": "SZ-保676"
+   },
+   "time_delta_hours": 49.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100044",
+   "found_id": "F100044",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "阿迪达斯",
+    "model": "SZ-帽918"
+   },
+   "time_delta_hours": 50.0,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100045",
+   "found_id": "F100045",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校461"
+   },
+   "time_delta_hours": 12.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100046",
+   "found_id": "F100046",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "蓝色",
+    "brand": "迪卡侬",
+    "model": "SZ-跳255"
+   },
+   "time_delta_hours": 28.7,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100047",
+   "found_id": "F100047",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "黑色",
+    "brand": "金利来",
+    "model": "SZ-钱975"
+   },
+   "time_delta_hours": 69.1,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100048",
+   "found_id": "F100048",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠905"
+   },
+   "time_delta_hours": 59.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100049",
+   "found_id": "F100049",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "充电宝",
+    "color": "白色",
+    "brand": "罗马仕",
+    "model": "SZ-充610"
+   },
+   "time_delta_hours": 7.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100050",
+   "found_id": "F100050",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "教材",
+    "color": "蓝色",
+    "brand": "机械工业出版社",
+    "model": "SZ-教114"
+   },
+   "time_delta_hours": 69.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100051",
+   "found_id": "F100051",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "不锈钢色",
+    "brand": "象印",
+    "model": "SZ-保404"
+   },
+   "time_delta_hours": 112.7,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100052",
+   "found_id": "F100052",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "外套",
+    "color": "藏青色",
+    "brand": "耐克",
+    "model": "SZ-外127"
+   },
+   "time_delta_hours": 48.8,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100053",
+   "found_id": "F100053",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "蓝色",
+    "brand": "中国银行",
+    "model": "SZ-银372"
+   },
+   "time_delta_hours": 69.6,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100054",
+   "found_id": "F100054",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "篮球",
+    "color": "橙色",
+    "brand": "李宁",
+    "model": "SZ-篮744"
+   },
+   "time_delta_hours": 25.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100055",
+   "found_id": "F100055",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "棕色",
+    "brand": "金利来",
+    "model": "SZ-钱673"
+   },
+   "time_delta_hours": 16.9,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100056",
+   "found_id": "F100056",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "充电线",
+    "color": "白色",
+    "brand": "安克",
+    "model": "SZ-充161"
+   },
+   "time_delta_hours": 13.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100057",
+   "found_id": "F100057",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "深灰色",
+    "brand": "小米",
+    "model": "SZ-耳374"
+   },
+   "time_delta_hours": 35.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100058",
+   "found_id": "F100058",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "教材",
+    "color": "绿色",
+    "brand": "机械工业出版社",
+    "model": "SZ-教758"
+   },
+   "time_delta_hours": 35.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100059",
+   "found_id": "F100059",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "白色",
+    "brand": "膳魔师",
+    "model": "SZ-保397"
+   },
+   "time_delta_hours": 67.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100060",
+   "found_id": "F100060",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "外套",
+    "color": "黑色",
+    "brand": "优衣库",
+    "model": "SZ-外686"
+   },
+   "time_delta_hours": 65.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100061",
+   "found_id": "F100061",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "金色",
+    "brand": "招商银行",
+    "model": "SZ-银732"
+   },
+   "time_delta_hours": 76.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100062",
+   "found_id": "F100062",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "蓝色",
+    "brand": "李宁",
+    "model": "SZ-跳333"
+   },
+   "time_delta_hours": 6.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100063",
+   "found_id": "F100063",
+   "template": {
+    "category": "箱包",
+    "subcategory": "双肩包",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-双943"
+   },
+   "time_delta_hours": 35.2,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100064",
+   "found_id": "F100064",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠392"
+   },
+   "time_delta_hours": 45.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100065",
+   "found_id": "F100065",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-耳924"
+   },
+   "time_delta_hours": 69.0,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100066",
+   "found_id": "F100066",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "得力",
+    "model": "SZ-文802"
+   },
+   "time_delta_hours": 29.1,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100067",
+   "found_id": "F100067",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "膳魔师",
+    "model": "SZ-保880"
+   },
+   "time_delta_hours": 32.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100068",
+   "found_id": "F100068",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "围巾",
+    "color": "米色",
+    "brand": "优衣库",
+    "model": "SZ-围559"
+   },
+   "time_delta_hours": 54.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100069",
+   "found_id": "F100069",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校754"
+   },
+   "time_delta_hours": 38.6,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100070",
+   "found_id": "F100070",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "黑色",
+    "brand": "迪卡侬",
+    "model": "SZ-跳242"
+   },
+   "time_delta_hours": 50.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  }
+ ],
+ "question_answers": {
+  "L100001": {
+   "color": "藏青色",
+   "brand": "小米",
+   "subcategory": "双肩包",
+   "campus": "粤海校区",
+   "place": "致理楼",
+   "feature": "右侧挂着黄色小鸭挂饰"
+  },
+  "L100002": {
+   "color": "黑色",
+   "brand": "天堂伞",
+   "subcategory": "雨伞",
+   "campus": "丽湖校区",
+   "place": "修业广场",
+   "feature": "伞柄是木纹的"
+  },
+  "L100003": {
+   "color": "白色",
+   "brand": "膳魔师",
+   "subcategory": "保温杯",
+   "campus": "粤海校区",
+   "place": "听山餐厅",
+   "feature": "杯身贴着橙色圆形贴纸"
+  },
+  "L100004": {
+   "color": "深灰色",
+   "brand": "索尼",
+   "subcategory": "耳机",
+   "campus": "粤海校区",
+   "place": "演会中心",
+   "feature": "充电盒盖内侧有细小磨痕"
+  },
+  "L100005": {
+   "color": "棕色",
+   "brand": "稻草人",
+   "subcategory": "钱包",
+   "campus": "丽湖校区",
+   "place": "启明楼",
+   "feature": "内层夹着一张橙色卡片"
+  },
+  "L100006": {
+   "color": "红色",
+   "brand": "耐克",
+   "subcategory": "帽子",
+   "campus": "丽湖校区",
+   "place": "惟新门",
+   "feature": "正面有白色刺绣标志"
+  },
+  "L100007": {
+   "color": "黑色",
+   "brand": "美旅",
+   "subcategory": "行李箱",
+   "campus": "粤海校区",
+   "place": "汇紫楼",
+   "feature": "箱体贴着航空托运标签"
+  },
+  "L100008": {
+   "color": "黑色",
+   "brand": "罗技",
+   "subcategory": "鼠标",
+   "campus": "丽湖校区",
+   "place": "惟新门",
+   "feature": "底部脚贴磨损严重"
+  },
+  "L100009": {
+   "color": "黑色",
+   "brand": "惠普",
+   "subcategory": "笔记本电脑",
+   "campus": "丽湖校区",
+   "place": "和弦桥",
+   "feature": "掌托处留有贴纸痕迹"
+  },
+  "L100010": {
+   "color": "灰色",
+   "brand": "晨光",
+   "subcategory": "文具袋",
+   "campus": "丽湖校区",
+   "place": "文汇礼堂",
+   "feature": "拉链头换过一次"
+  },
+  "L100011": {
+   "color": "不锈钢色",
+   "brand": "象印",
+   "subcategory": "保温杯",
+   "campus": "丽湖校区",
+   "place": "一期图书馆",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100012": {
+   "color": "红色",
+   "brand": "耐克",
+   "subcategory": "帽子",
+   "campus": "丽湖校区",
+   "place": "下弦桥",
+   "feature": "正面有白色刺绣标志"
+  },
+  "L100013": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "粤海校区",
+   "place": "致远门",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100014": {
+   "color": "橙色",
+   "brand": "斯伯丁",
+   "subcategory": "篮球",
+   "campus": "丽湖校区",
+   "place": "伐木餐厅",
+   "feature": "球面写着院系简称"
+  },
+  "L100015": {
+   "color": "黑色",
+   "brand": "小米",
+   "subcategory": "双肩包",
+   "campus": "丽湖校区",
+   "place": "梧桐树",
+   "feature": "侧袋插着一把折叠伞"
+  },
+  "L100016": {
+   "color": "黑色",
+   "brand": "罗技",
+   "subcategory": "鼠标",
+   "campus": "粤海校区",
+   "place": "汇元楼",
+   "feature": "底部脚贴磨损严重"
+  },
+  "L100017": {
+   "color": "黑色",
+   "brand": "Apple",
+   "subcategory": "耳机",
+   "campus": "粤海校区",
+   "place": "南区宿舍",
+   "feature": "充电盒盖内侧有细小磨痕"
+  },
+  "L100018": {
+   "color": "绿色",
+   "brand": "高等教育出版社",
+   "subcategory": "教材",
+   "campus": "丽湖校区",
+   "place": "惟文门",
+   "feature": "扉页写着课程名"
+  },
+  "L100019": {
+   "color": "黑色",
+   "brand": "哈尔斯",
+   "subcategory": "保温杯",
+   "campus": "丽湖校区",
+   "place": "守璞楼",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100020": {
+   "color": "红色",
+   "brand": "耐克",
+   "subcategory": "帽子",
+   "campus": "丽湖校区",
+   "place": "游泳池",
+   "feature": "正面有白色刺绣标志"
+  },
+  "L100021": {
+   "color": "蓝色",
+   "brand": "中国银行",
+   "subcategory": "银行卡",
+   "campus": "丽湖校区",
+   "place": "文韬楼",
+   "feature": "卡号后四位已磨损"
+  },
+  "L100022": {
+   "color": "蓝色",
+   "brand": "李宁",
+   "subcategory": "跳绳",
+   "campus": "粤海校区",
+   "place": "汇紫楼",
+   "feature": "手柄带防滑纹"
+  },
+  "L100023": {
+   "color": "黑色",
+   "brand": "新秀丽",
+   "subcategory": "行李箱",
+   "campus": "粤海校区",
+   "place": "朝夕楼",
+   "feature": "箱体贴着航空托运标签"
+  },
+  "L100024": {
+   "color": "黑色",
+   "brand": "绿联",
+   "subcategory": "充电线",
+   "campus": "丽湖校区",
+   "place": "采葛餐厅",
+   "feature": "接口处缠着胶带"
+  },
+  "L100025": {
+   "color": "银灰色",
+   "brand": "惠普",
+   "subcategory": "笔记本电脑",
+   "campus": "丽湖校区",
+   "place": "明德楼",
+   "feature": "掌托处留有贴纸痕迹"
+  },
+  "L100026": {
+   "color": "灰色",
+   "brand": "得力",
+   "subcategory": "文具袋",
+   "campus": "丽湖校区",
+   "place": "守正楼",
+   "feature": "拉链头换过一次"
+  },
+  "L100027": {
+   "color": "黑色",
+   "brand": "天堂伞",
+   "subcategory": "雨伞",
+   "campus": "粤海校区",
+   "place": "汇文楼",
+   "feature": "伞柄是木纹的"
+  },
+  "L100028": {
+   "color": "红色",
+   "brand": "阿迪达斯",
+   "subcategory": "帽子",
+   "campus": "粤海校区",
+   "place": "汇典楼",
+   "feature": "正面有白色刺绣标志"
+  },
+  "L100029": {
+   "color": "蓝色",
+   "brand": "中国银行",
+   "subcategory": "银行卡",
+   "campus": "丽湖校区",
+   "place": "三角梅",
+   "feature": "卡号后四位已磨损"
+  },
+  "L100030": {
+   "color": "橙色",
+   "brand": "李宁",
+   "subcategory": "篮球",
+   "campus": "粤海校区",
+   "place": "时光广场",
+   "feature": "球面写着院系简称"
+  },
+  "L100031": {
+   "color": "黑色",
+   "brand": "金利来",
+   "subcategory": "钱包",
+   "campus": "丽湖校区",
+   "place": "上弦桥",
+   "feature": "内层夹着一张橙色卡片"
+  },
+  "L100032": {
+   "color": "白色",
+   "brand": "雷蛇",
+   "subcategory": "鼠标",
+   "campus": "丽湖校区",
+   "place": "修业广场",
+   "feature": "底部脚贴磨损严重"
+  },
+  "L100033": {
+   "color": "黑色",
+   "brand": "小米",
+   "subcategory": "手机",
+   "campus": "丽湖校区",
+   "place": "梧桐树",
+   "feature": "背面有一道浅划痕"
+  },
+  "L100034": {
+   "color": "灰色",
+   "brand": "得力",
+   "subcategory": "文具袋",
+   "campus": "丽湖校区",
+   "place": "惟文门",
+   "feature": "拉链头换过一次"
+  },
+  "L100035": {
+   "color": "黑色",
+   "brand": "象印",
+   "subcategory": "保温杯",
+   "campus": "粤海校区",
+   "place": "立业门",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100036": {
+   "color": "灰色",
+   "brand": "无印良品",
+   "subcategory": "围巾",
+   "campus": "粤海校区",
+   "place": "汇文楼",
+   "feature": "末端带流苏"
+  },
+  "L100037": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "粤海校区",
+   "place": "立功门",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100038": {
+   "color": "红色",
+   "brand": "尤尼克斯",
+   "subcategory": "羽毛球拍",
+   "campus": "粤海校区",
+   "place": "汇文楼",
+   "feature": "握把缠着白色手胶"
+  },
+  "L100039": {
+   "color": "黑色",
+   "brand": "金利来",
+   "subcategory": "钱包",
+   "campus": "粤海校区",
+   "place": "演会中心",
+   "feature": "内层夹着一张橙色卡片"
+  },
+  "L100040": {
+   "color": "白色",
+   "brand": "雷蛇",
+   "subcategory": "鼠标",
+   "campus": "粤海校区",
+   "place": "元平体育馆",
+   "feature": "底部脚贴磨损严重"
+  },
+  "L100041": {
+   "color": "深蓝色",
+   "brand": "OPPO",
+   "subcategory": "手机",
+   "campus": "粤海校区",
+   "place": "聚翰斋",
+   "feature": "背面有一道浅划痕"
+  },
+  "L100042": {
+   "color": "黑色",
+   "brand": "卡西欧",
+   "subcategory": "计算器",
+   "campus": "丽湖校区",
+   "place": "下弦桥",
+   "feature": "背面刻着姓名缩写"
+  },
+  "L100043": {
+   "color": "黑色",
+   "brand": "膳魔师",
+   "subcategory": "保温杯",
+   "campus": "粤海校区",
+   "place": "立业门",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100044": {
+   "color": "红色",
+   "brand": "阿迪达斯",
+   "subcategory": "帽子",
+   "campus": "粤海校区",
+   "place": "田径运动场",
+   "feature": "正面有白色刺绣标志"
+  },
+  "L100045": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "丽湖校区",
+   "place": "守信楼",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100046": {
+   "color": "蓝色",
+   "brand": "迪卡侬",
+   "subcategory": "跳绳",
+   "campus": "粤海校区",
+   "place": "演会中心",
+   "feature": "手柄带防滑纹"
+  },
+  "L100047": {
+   "color": "黑色",
+   "brand": "金利来",
+   "subcategory": "钱包",
+   "campus": "丽湖校区",
+   "place": "风雨操场",
+   "feature": "内层夹着一张橙色卡片"
+  },
+  "L100048": {
+   "color": "黑色",
+   "brand": "雷蛇",
+   "subcategory": "鼠标",
+   "campus": "丽湖校区",
+   "place": "惟文门",
+   "feature": "底部脚贴磨损严重"
+  },
+  "L100049": {
+   "color": "白色",
+   "brand": "罗马仕",
+   "subcategory": "充电宝",
+   "campus": "丽湖校区",
+   "place": "和弦桥",
+   "feature": "侧面贴着一条防滑胶"
+  },
+  "L100050": {
+   "color": "蓝色",
+   "brand": "机械工业出版社",
+   "subcategory": "教材",
+   "campus": "丽湖校区",
+   "place": "三角梅",
+   "feature": "扉页写着课程名"
+  },
+  "L100051": {
+   "color": "不锈钢色",
+   "brand": "象印",
+   "subcategory": "保温杯",
+   "campus": "粤海校区",
+   "place": "汇典楼",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100052": {
+   "color": "藏青色",
+   "brand": "耐克",
+   "subcategory": "外套",
+   "campus": "丽湖校区",
+   "place": "三角梅",
+   "feature": "袖口有明显磨损"
+  },
+  "L100053": {
+   "color": "蓝色",
+   "brand": "中国银行",
+   "subcategory": "银行卡",
+   "campus": "丽湖校区",
+   "place": "至畅体育馆",
+   "feature": "卡号后四位已磨损"
+  },
+  "L100054": {
+   "color": "橙色",
+   "brand": "李宁",
+   "subcategory": "篮球",
+   "campus": "粤海校区",
+   "place": "听荔餐厅",
+   "feature": "球面写着院系简称"
+  },
+  "L100055": {
+   "color": "棕色",
+   "brand": "金利来",
+   "subcategory": "钱包",
+   "campus": "粤海校区",
+   "place": "汇智楼",
+   "feature": "内层夹着一张橙色卡片"
+  },
+  "L100056": {
+   "color": "白色",
+   "brand": "安克",
+   "subcategory": "充电线",
+   "campus": "粤海校区",
+   "place": "致艺楼",
+   "feature": "接口处缠着胶带"
+  },
+  "L100057": {
+   "color": "深灰色",
+   "brand": "小米",
+   "subcategory": "耳机",
+   "campus": "丽湖校区",
+   "place": "伐檀餐厅",
+   "feature": "充电盒盖内侧有细小磨痕"
+  },
+  "L100058": {
+   "color": "绿色",
+   "brand": "机械工业出版社",
+   "subcategory": "教材",
+   "campus": "丽湖校区",
+   "place": "风雨操场",
+   "feature": "扉页写着课程名"
+  },
+  "L100059": {
+   "color": "白色",
+   "brand": "膳魔师",
+   "subcategory": "保温杯",
+   "campus": "丽湖校区",
+   "place": "和弦桥",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100060": {
+   "color": "黑色",
+   "brand": "优衣库",
+   "subcategory": "外套",
+   "campus": "粤海校区",
+   "place": "天人广场",
+   "feature": "袖口有明显磨损"
+  },
+  "L100061": {
+   "color": "金色",
+   "brand": "招商银行",
+   "subcategory": "银行卡",
+   "campus": "粤海校区",
+   "place": "朝夕楼",
+   "feature": "卡号后四位已磨损"
+  },
+  "L100062": {
+   "color": "蓝色",
+   "brand": "李宁",
+   "subcategory": "跳绳",
+   "campus": "丽湖校区",
+   "place": "至畅体育馆",
+   "feature": "手柄带防滑纹"
+  },
+  "L100063": {
+   "color": "黑色",
+   "brand": "小米",
+   "subcategory": "双肩包",
+   "campus": "丽湖校区",
+   "place": "启明楼",
+   "feature": "侧袋插着一把折叠伞"
+  },
+  "L100064": {
+   "color": "黑色",
+   "brand": "雷蛇",
+   "subcategory": "鼠标",
+   "campus": "粤海校区",
+   "place": "凯风餐厅",
+   "feature": "底部脚贴磨损严重"
+  },
+  "L100065": {
+   "color": "黑色",
+   "brand": "小米",
+   "subcategory": "耳机",
+   "campus": "丽湖校区",
+   "place": "风信子",
+   "feature": "充电盒盖内侧有细小磨痕"
+  },
+  "L100066": {
+   "color": "灰色",
+   "brand": "得力",
+   "subcategory": "文具袋",
+   "campus": "粤海校区",
+   "place": "文山湖",
+   "feature": "拉链头换过一次"
+  },
+  "L100067": {
+   "color": "黑色",
+   "brand": "膳魔师",
+   "subcategory": "保温杯",
+   "campus": "粤海校区",
+   "place": "致远门",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100068": {
+   "color": "米色",
+   "brand": "优衣库",
+   "subcategory": "围巾",
+   "campus": "丽湖校区",
+   "place": "伐檀餐厅",
+   "feature": "末端带流苏"
+  },
+  "L100069": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "粤海校区",
+   "place": "荔山餐厅",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100070": {
+   "color": "黑色",
+   "brand": "迪卡侬",
+   "subcategory": "跳绳",
+   "campus": "粤海校区",
+   "place": "田径运动场",
+   "feature": "手柄带防滑纹"
+  },
+  "L100071": {
+   "color": "白色",
+   "brand": "Apple",
+   "subcategory": "手机",
+   "campus": "丽湖校区",
+   "place": "风信子",
+   "feature": "背面有一道浅划痕"
+  },
+  "L100072": {
+   "color": "白色",
+   "brand": "得力",
+   "subcategory": "计算器",
+   "campus": "丽湖校区",
+   "place": "洗星湾",
+   "feature": "背面刻着姓名缩写"
+  },
+  "L100073": {
+   "color": "黑色",
+   "brand": "暴龙",
+   "subcategory": "眼镜",
+   "campus": "丽湖校区",
+   "place": "梧桐树",
+   "feature": "镜腿内侧印着型号"
+  },
+  "L100074": {
+   "color": "黑色",
+   "brand": "优衣库",
+   "subcategory": "外套",
+   "campus": "粤海校区",
+   "place": "汇星楼",
+   "feature": "袖口有明显磨损"
+  },
+  "L100075": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "粤海校区",
+   "place": "西苑宿舍区",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100076": {
+   "color": "蓝色",
+   "brand": "李宁",
+   "subcategory": "跳绳",
+   "campus": "粤海校区",
+   "place": "致理楼",
+   "feature": "手柄带防滑纹"
+  },
+  "L100077": {
+   "color": "灰色",
+   "brand": "新秀丽",
+   "subcategory": "双肩包",
+   "campus": "丽湖校区",
+   "place": "下弦桥",
+   "feature": "侧袋插着一把折叠伞"
+  },
+  "L100078": {
+   "color": "白色",
+   "brand": "安克",
+   "subcategory": "充电线",
+   "campus": "粤海校区",
+   "place": "游泳馆",
+   "feature": "接口处缠着胶带"
+  },
+  "L100079": {
+   "color": "黑色",
+   "brand": "华为",
+   "subcategory": "手机",
+   "campus": "丽湖校区",
+   "place": "伐木餐厅",
+   "feature": "背面有一道浅划痕"
+  },
+  "L100080": {
+   "color": "蓝色",
+   "brand": "机械工业出版社",
+   "subcategory": "教材",
+   "campus": "丽湖校区",
+   "place": "进德广场",
+   "feature": "扉页写着课程名"
+  },
+  "L100081": {
+   "color": "藏青色",
+   "brand": "天堂伞",
+   "subcategory": "雨伞",
+   "campus": "粤海校区",
+   "place": "致理楼",
+   "feature": "伞柄是木纹的"
+  },
+  "L100082": {
+   "color": "米色",
+   "brand": "无印良品",
+   "subcategory": "围巾",
+   "campus": "粤海校区",
+   "place": "石头坞",
+   "feature": "末端带流苏"
+  },
+  "L100083": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "粤海校区",
+   "place": "高尔夫球场",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100084": {
+   "color": "黑色",
+   "brand": "李宁",
+   "subcategory": "羽毛球拍",
+   "campus": "丽湖校区",
+   "place": "伐檀餐厅",
+   "feature": "握把缠着白色手胶"
+  },
+  "L100085": {
+   "color": "黑色",
+   "brand": "新秀丽",
+   "subcategory": "行李箱",
+   "campus": "丽湖校区",
+   "place": "至快体育场",
+   "feature": "箱体贴着航空托运标签"
+  },
+  "L100086": {
+   "color": "蓝色",
+   "brand": "乐扣",
+   "subcategory": "水杯",
+   "campus": "丽湖校区",
+   "place": "梧桐树",
+   "feature": "杯盖边缘有咬痕"
+  },
+  "L100087": {
+   "color": "黑色",
+   "brand": "小米",
+   "subcategory": "手机",
+   "campus": "丽湖校区",
+   "place": "惟品门",
+   "feature": "背面有一道浅划痕"
+  },
+  "L100088": {
+   "color": "深蓝色",
+   "brand": "晨光",
+   "subcategory": "文具袋",
+   "campus": "丽湖校区",
+   "place": "风雨操场",
+   "feature": "拉链头换过一次"
+  },
+  "L100089": {
+   "color": "不锈钢色",
+   "brand": "象印",
+   "subcategory": "保温杯",
+   "campus": "丽湖校区",
+   "place": "启明楼",
+   "feature": "杯身贴着圆形贴纸"
+  },
+  "L100090": {
+   "color": "黑色",
+   "brand": "耐克",
+   "subcategory": "帽子",
+   "campus": "粤海校区",
+   "place": "杜鹃山",
+   "feature": "正面有白色刺绣标志"
+  },
+  "L100091": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "丽湖校区",
+   "place": "冬青树",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100092": {
+   "color": "橙色",
+   "brand": "李宁",
+   "subcategory": "篮球",
+   "campus": "粤海校区",
+   "place": "致远门",
+   "feature": "球面写着院系简称"
+  },
+  "L100093": {
+   "color": "棕色",
+   "brand": "稻草人",
+   "subcategory": "钱包",
+   "campus": "丽湖校区",
+   "place": "梧桐树",
+   "feature": "内层夹着一张橙色卡片"
+  },
+  "L100094": {
+   "color": "黑色",
+   "brand": "雷蛇",
+   "subcategory": "鼠标",
+   "campus": "粤海校区",
+   "place": "荔山餐厅",
+   "feature": "底部脚贴磨损严重"
+  },
+  "L100095": {
+   "color": "白色",
+   "brand": "Apple",
+   "subcategory": "手机",
+   "campus": "丽湖校区",
+   "place": "至畅体育馆",
+   "feature": "背面有一道浅划痕"
+  },
+  "L100096": {
+   "color": "白色",
+   "brand": "卡西欧",
+   "subcategory": "计算器",
+   "campus": "丽湖校区",
+   "place": "梧桐树",
+   "feature": "背面刻着姓名缩写"
+  },
+  "L100097": {
+   "color": "玳瑁色",
+   "brand": "暴龙",
+   "subcategory": "眼镜",
+   "campus": "丽湖校区",
+   "place": "惟品门",
+   "feature": "镜腿内侧印着型号"
+  },
+  "L100098": {
+   "color": "黑色",
+   "brand": "优衣库",
+   "subcategory": "外套",
+   "campus": "粤海校区",
+   "place": "小球馆",
+   "feature": "袖口有明显磨损"
+  },
+  "L100099": {
+   "color": "蓝色",
+   "brand": "深圳大学",
+   "subcategory": "校园卡",
+   "campus": "丽湖校区",
+   "place": "文汇礼堂",
+   "feature": "卡面照片一角有折痕"
+  },
+  "L100100": {
+   "color": "蓝色",
+   "brand": "李宁",
+   "subcategory": "跳绳",
+   "campus": "粤海校区",
+   "place": "听山餐厅",
+   "feature": "手柄带防滑纹"
+  }
+ },
+ "image_manifest": [
+  {
+   "lost_image": "images/experiment/bag_blue_front.png",
+   "found_image": "images/experiment/bag_blue_side.png",
+   "item_key": "bag_blue",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/umbrella_black_front.png",
+   "found_image": "images/experiment/umbrella_black_side.png",
+   "item_key": "umbrella_black",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/bottle_white_front.png",
+   "found_image": "images/experiment/bottle_white_side.png",
+   "item_key": "bottle_white",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/earphone_gray_front.png",
+   "found_image": "images/experiment/earphone_gray_side.png",
+   "item_key": "earphone_gray",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/wallet_brown_front.png",
+   "found_image": "images/experiment/wallet_brown_side.png",
+   "item_key": "wallet_brown",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/cap_red_front.png",
+   "found_image": "images/experiment/cap_red_side.png",
+   "item_key": "cap_red",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/bag_blue_front.png",
+   "found_image": "images/experiment/bag_blue_twin_side.png",
+   "item_key": "bag_blue_twin",
+   "kind": "distractor_twin"
+  },
+  {
+   "lost_image": "images/experiment/bottle_white_front.png",
+   "found_image": "images/experiment/bottle_white_twin_side.png",
+   "item_key": "bottle_white_twin",
+   "kind": "distractor_twin"
+  }
+ ]
+}

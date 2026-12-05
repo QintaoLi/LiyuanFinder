@@ -1,0 +1,1136 @@
+{
+ "pairs": [
+  {
+   "lost_id": "L100001",
+   "found_id": "F100001",
+   "template": {
+    "category": "箱包",
+    "subcategory": "双肩包",
+    "color": "藏青色",
+    "brand": "小米",
+    "model": "SZ-双851"
+   },
+   "time_delta_hours": 29.6,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "bag_blue"
+  },
+  {
+   "lost_id": "L100002",
+   "found_id": "F100002",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "雨伞",
+    "color": "黑色",
+    "brand": "天堂伞",
+    "model": "SZ-雨374"
+   },
+   "time_delta_hours": 21.7,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "umbrella_black"
+  },
+  {
+   "lost_id": "L100003",
+   "found_id": "F100003",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "白色",
+    "brand": "膳魔师",
+    "model": "SZ-保298"
+   },
+   "time_delta_hours": 1.4,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "bottle_white"
+  },
+  {
+   "lost_id": "L100004",
+   "found_id": "F100004",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "深灰色",
+    "brand": "索尼",
+    "model": "SZ-耳909"
+   },
+   "time_delta_hours": 28.2,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "earphone_gray"
+  },
+  {
+   "lost_id": "L100005",
+   "found_id": "F100005",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "棕色",
+    "brand": "稻草人",
+    "model": "SZ-钱503"
+   },
+   "time_delta_hours": 26.7,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "wallet_brown"
+  },
+  {
+   "lost_id": "L100006",
+   "found_id": "F100006",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "耐克",
+    "model": "SZ-帽313"
+   },
+   "time_delta_hours": 18.4,
+   "location_deviation": "same",
+   "has_image": true,
+   "item_key": "cap_red"
+  },
+  {
+   "lost_id": "L100007",
+   "found_id": "F100007",
+   "template": {
+    "category": "箱包",
+    "subcategory": "行李箱",
+    "color": "黑色",
+    "brand": "美旅",
+    "model": "SZ-行960"
+   },
+   "time_delta_hours": 95.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100008",
+   "found_id": "F100008",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "罗技",
+    "model": "SZ-鼠927"
+   },
+   "time_delta_hours": 86.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100009",
+   "found_id": "F100009",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "笔记本电脑",
+    "color": "黑色",
+    "brand": "惠普",
+    "model": "SZ-笔111"
+   },
+   "time_delta_hours": 6.0,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100010",
+   "found_id": "F100010",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "晨光",
+    "model": "SZ-文970"
+   },
+   "time_delta_hours": 56.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100011",
+   "found_id": "F100011",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "不锈钢色",
+    "brand": "象印",
+    "model": "SZ-保741"
+   },
+   "time_delta_hours": 17.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100012",
+   "found_id": "F100012",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "耐克",
+    "model": "SZ-帽415"
+   },
+   "time_delta_hours": 39.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100013",
+   "found_id": "F100013",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校233"
+   },
+   "time_delta_hours": 51.9,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100014",
+   "found_id": "F100014",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "篮球",
+    "color": "橙色",
+    "brand": "斯伯丁",
+    "model": "SZ-篮582"
+   },
+   "time_delta_hours": 71.4,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100015",
+   "found_id": "F100015",
+   "template": {
+    "category": "箱包",
+    "subcategory": "双肩包",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-双738"
+   },
+   "time_delta_hours": 35.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100016",
+   "found_id": "F100016",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "罗技",
+    "model": "SZ-鼠336"
+   },
+   "time_delta_hours": 63.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100017",
+   "found_id": "F100017",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "黑色",
+    "brand": "Apple",
+    "model": "APPL-耳159"
+   },
+   "time_delta_hours": 15.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100018",
+   "found_id": "F100018",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "教材",
+    "color": "绿色",
+    "brand": "高等教育出版社",
+    "model": "SZ-教953"
+   },
+   "time_delta_hours": 64.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100019",
+   "found_id": "F100019",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "哈尔斯",
+    "model": "SZ-保584"
+   },
+   "time_delta_hours": 92.6,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100020",
+   "found_id": "F100020",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "耐克",
+    "model": "SZ-帽893"
+   },
+   "time_delta_hours": 12.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100021",
+   "found_id": "F100021",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "蓝色",
+    "brand": "中国银行",
+    "model": "SZ-银934"
+   },
+   "time_delta_hours": 56.6,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100022",
+   "found_id": "F100022",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "蓝色",
+    "brand": "李宁",
+    "model": "SZ-跳987"
+   },
+   "time_delta_hours": 48.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100023",
+   "found_id": "F100023",
+   "template": {
+    "category": "箱包",
+    "subcategory": "行李箱",
+    "color": "黑色",
+    "brand": "新秀丽",
+    "model": "SZ-行546"
+   },
+   "time_delta_hours": 5.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100024",
+   "found_id": "F100024",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "充电线",
+    "color": "黑色",
+    "brand": "绿联",
+    "model": "SZ-充889"
+   },
+   "time_delta_hours": 46.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100025",
+   "found_id": "F100025",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "笔记本电脑",
+    "color": "银灰色",
+    "brand": "惠普",
+    "model": "SZ-笔956"
+   },
+   "time_delta_hours": 61.3,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100026",
+   "found_id": "F100026",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "得力",
+    "model": "SZ-文344"
+   },
+   "time_delta_hours": 41.6,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100027",
+   "found_id": "F100027",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "雨伞",
+    "color": "黑色",
+    "brand": "天堂伞",
+    "model": "SZ-雨317"
+   },
+   "time_delta_hours": 112.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100028",
+   "found_id": "F100028",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "阿迪达斯",
+    "model": "SZ-帽254"
+   },
+   "time_delta_hours": 14.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100029",
+   "found_id": "F100029",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "蓝色",
+    "brand": "中国银行",
+    "model": "SZ-银866"
+   },
+   "time_delta_hours": 73.9,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100030",
+   "found_id": "F100030",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "篮球",
+    "color": "橙色",
+    "brand": "李宁",
+    "model": "SZ-篮752"
+   },
+   "time_delta_hours": 17.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100031",
+   "found_id": "F100031",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "黑色",
+    "brand": "金利来",
+    "model": "SZ-钱779"
+   },
+   "time_delta_hours": 51.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100032",
+   "found_id": "F100032",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "白色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠554"
+   },
+   "time_delta_hours": 11.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100033",
+   "found_id": "F100033",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-手539"
+   },
+   "time_delta_hours": 13.6,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100034",
+   "found_id": "F100034",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "得力",
+    "model": "SZ-文297"
+   },
+   "time_delta_hours": 10.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100035",
+   "found_id": "F100035",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "象印",
+    "model": "SZ-保577"
+   },
+   "time_delta_hours": 16.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100036",
+   "found_id": "F100036",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "围巾",
+    "color": "灰色",
+    "brand": "无印良品",
+    "model": "SZ-围881"
+   },
+   "time_delta_hours": 63.1,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100037",
+   "found_id": "F100037",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校631"
+   },
+   "time_delta_hours": 27.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100038",
+   "found_id": "F100038",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "羽毛球拍",
+    "color": "红色",
+    "brand": "尤尼克斯",
+    "model": "SZ-羽291"
+   },
+   "time_delta_hours": 26.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100039",
+   "found_id": "F100039",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "黑色",
+    "brand": "金利来",
+    "model": "SZ-钱865"
+   },
+   "time_delta_hours": 62.4,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100040",
+   "found_id": "F100040",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "白色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠680"
+   },
+   "time_delta_hours": 71.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100041",
+   "found_id": "F100041",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "手机",
+    "color": "深蓝色",
+    "brand": "OPPO",
+    "model": "OPPO-手477"
+   },
+   "time_delta_hours": 95.7,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100042",
+   "found_id": "F100042",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "计算器",
+    "color": "黑色",
+    "brand": "卡西欧",
+    "model": "SZ-计161"
+   },
+   "time_delta_hours": 68.2,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100043",
+   "found_id": "F100043",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "膳魔师",
+    "model": "SZ-保676"
+   },
+   "time_delta_hours": 49.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100044",
+   "found_id": "F100044",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "帽子",
+    "color": "红色",
+    "brand": "阿迪达斯",
+    "model": "SZ-帽918"
+   },
+   "time_delta_hours": 50.0,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100045",
+   "found_id": "F100045",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校461"
+   },
+   "time_delta_hours": 12.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100046",
+   "found_id": "F100046",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "蓝色",
+    "brand": "迪卡侬",
+    "model": "SZ-跳255"
+   },
+   "time_delta_hours": 28.7,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100047",
+   "found_id": "F100047",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "黑色",
+    "brand": "金利来",
+    "model": "SZ-钱975"
+   },
+   "time_delta_hours": 69.1,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100048",
+   "found_id": "F100048",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠905"
+   },
+   "time_delta_hours": 59.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100049",
+   "found_id": "F100049",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "充电宝",
+    "color": "白色",
+    "brand": "罗马仕",
+    "model": "SZ-充610"
+   },
+   "time_delta_hours": 7.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100050",
+   "found_id": "F100050",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "教材",
+    "color": "蓝色",
+    "brand": "机械工业出版社",
+    "model": "SZ-教114"
+   },
+   "time_delta_hours": 69.2,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100051",
+   "found_id": "F100051",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "不锈钢色",
+    "brand": "象印",
+    "model": "SZ-保404"
+   },
+   "time_delta_hours": 112.7,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100052",
+   "found_id": "F100052",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "外套",
+    "color": "藏青色",
+    "brand": "耐克",
+    "model": "SZ-外127"
+   },
+   "time_delta_hours": 48.8,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100053",
+   "found_id": "F100053",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "蓝色",
+    "brand": "中国银行",
+    "model": "SZ-银372"
+   },
+   "time_delta_hours": 69.6,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100054",
+   "found_id": "F100054",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "篮球",
+    "color": "橙色",
+    "brand": "李宁",
+    "model": "SZ-篮744"
+   },
+   "time_delta_hours": 25.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100055",
+   "found_id": "F100055",
+   "template": {
+    "category": "箱包",
+    "subcategory": "钱包",
+    "color": "棕色",
+    "brand": "金利来",
+    "model": "SZ-钱673"
+   },
+   "time_delta_hours": 16.9,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100056",
+   "found_id": "F100056",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "充电线",
+    "color": "白色",
+    "brand": "安克",
+    "model": "SZ-充161"
+   },
+   "time_delta_hours": 13.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100057",
+   "found_id": "F100057",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "深灰色",
+    "brand": "小米",
+    "model": "SZ-耳374"
+   },
+   "time_delta_hours": 35.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100058",
+   "found_id": "F100058",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "教材",
+    "color": "绿色",
+    "brand": "机械工业出版社",
+    "model": "SZ-教758"
+   },
+   "time_delta_hours": 35.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100059",
+   "found_id": "F100059",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "白色",
+    "brand": "膳魔师",
+    "model": "SZ-保397"
+   },
+   "time_delta_hours": 67.5,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100060",
+   "found_id": "F100060",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "外套",
+    "color": "黑色",
+    "brand": "优衣库",
+    "model": "SZ-外686"
+   },
+   "time_delta_hours": 65.7,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100061",
+   "found_id": "F100061",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "银行卡",
+    "color": "金色",
+    "brand": "招商银行",
+    "model": "SZ-银732"
+   },
+   "time_delta_hours": 76.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100062",
+   "found_id": "F100062",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "蓝色",
+    "brand": "李宁",
+    "model": "SZ-跳333"
+   },
+   "time_delta_hours": 6.9,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100063",
+   "found_id": "F100063",
+   "template": {
+    "category": "箱包",
+    "subcategory": "双肩包",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-双943"
+   },
+   "time_delta_hours": 35.2,
+   "location_deviation": "cross_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100064",
+   "found_id": "F100064",
+   "template": {
+    "category": "其他物品",
+    "subcategory": "鼠标",
+    "color": "黑色",
+    "brand": "雷蛇",
+    "model": "SZ-鼠392"
+   },
+   "time_delta_hours": 45.8,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100065",
+   "found_id": "F100065",
+   "template": {
+    "category": "电子产品",
+    "subcategory": "耳机",
+    "color": "黑色",
+    "brand": "小米",
+    "model": "SZ-耳924"
+   },
+   "time_delta_hours": 69.0,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100066",
+   "found_id": "F100066",
+   "template": {
+    "category": "学习用品",
+    "subcategory": "文具袋",
+    "color": "灰色",
+    "brand": "得力",
+    "model": "SZ-文802"
+   },
+   "time_delta_hours": 29.1,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100067",
+   "found_id": "F100067",
+   "template": {
+    "category": "生活用品",
+    "subcategory": "保温杯",
+    "color": "黑色",
+    "brand": "膳魔师",
+    "model": "SZ-保880"
+   },
+   "time_delta_hours": 32.4,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100068",
+   "found_id": "F100068",
+   "template": {
+    "category": "衣物饰品",
+    "subcategory": "围巾",
+    "color": "米色",
+    "brand": "优衣库",
+    "model": "SZ-围559"
+   },
+   "time_delta_hours": 54.1,
+   "location_deviation": "same_campus",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100069",
+   "found_id": "F100069",
+   "template": {
+    "category": "证件卡片",
+    "subcategory": "校园卡",
+    "color": "蓝色",
+    "brand": "深圳大学",
+    "model": "SZ-校754"
+   },
+   "time_delta_hours": 38.6,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  },
+  {
+   "lost_id": "L100070",
+   "found_id": "F100070",
+   "template": {
+    "category": "体育用品",
+    "subcategory": "跳绳",
+    "color": "黑色",
+    "brand": "迪卡侬",
+    "model": "SZ-跳242"
+   },
+   "time_delta_hours": 50.3,
+   "location_deviation": "same",
+   "has_image": false,
+   "item_key": ""
+  }
+ ],
+ "negatives": [
+  "L100071",
+  "L100072",
+  "L100073",
+  "L100074",
+  "L100075",
+  "L100076",
+  "L100077",
+  "L100078",
+  "L100079",
+  "L100080",
+  "L100081",
+  "L100082",
+  "L100083",
+  "L100084",
+  "L100085",
+  "L100086",
+  "L100087",
+  "L100088",
+  "L100089",
+  "L100090",
+  "L100091",
+  "L100092",
+  "L100093",
+  "L100094",
+  "L100095",
+  "L100096",
+  "L100097",
+  "L100098",
+  "L100099",
+  "L100100"
+ ],
+ "image_manifest": [
+  {
+   "lost_image": "images/experiment/bag_blue_front.png",
+   "found_image": "images/experiment/bag_blue_side.png",
+   "item_key": "bag_blue",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/umbrella_black_front.png",
+   "found_image": "images/experiment/umbrella_black_side.png",
+   "item_key": "umbrella_black",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/bottle_white_front.png",
+   "found_image": "images/experiment/bottle_white_side.png",
+   "item_key": "bottle_white",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/earphone_gray_front.png",
+   "found_image": "images/experiment/earphone_gray_side.png",
+   "item_key": "earphone_gray",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/wallet_brown_front.png",
+   "found_image": "images/experiment/wallet_brown_side.png",
+   "item_key": "wallet_brown",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/cap_red_front.png",
+   "found_image": "images/experiment/cap_red_side.png",
+   "item_key": "cap_red",
+   "kind": "matched_pair"
+  },
+  {
+   "lost_image": "images/experiment/bag_blue_front.png",
+   "found_image": "images/experiment/bag_blue_twin_side.png",
+   "item_key": "bag_blue_twin",
+   "kind": "distractor_twin"
+  },
+  {
+   "lost_image": "images/experiment/bottle_white_front.png",
+   "found_image": "images/experiment/bottle_white_twin_side.png",
+   "item_key": "bottle_white_twin",
+   "kind": "distractor_twin"
+  }
+ ]
+}

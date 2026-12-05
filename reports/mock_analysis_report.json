@@ -1,0 +1,131 @@
+{
+  "success": true,
+  "status": "completed",
+  "data_mode": "test",
+  "data_mode_label": "模拟数据（仅用于功能验证）",
+  "generated_at": "2026-11-26T21:26:41+08:00",
+  "totals": {
+    "lost": 3,
+    "found": 4,
+    "all": 7
+  },
+  "category_counts": {
+    "数码产品": 3,
+    "服饰箱包": 2,
+    "生活用品": 2
+  },
+  "location_counts": {
+    "粤海校区·图书馆": 3,
+    "丽湖校区·食堂": 1,
+    "粤海校区·运动场": 1,
+    "丽湖校区·体育场": 1,
+    "粤海校区·食堂": 1
+  },
+  "campus_counts": {
+    "粤海校区": 5,
+    "丽湖校区": 2
+  },
+  "hour_counts": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 1,
+    "10": 0,
+    "11": 0,
+    "12": 1,
+    "13": 0,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 0,
+    "18": 1,
+    "19": 1,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0
+  },
+  "lost_category_counts": {
+    "数码产品": 1,
+    "服饰箱包": 1,
+    "生活用品": 1
+  },
+  "lost_campus_counts": {
+    "粤海校区": 2,
+    "丽湖校区": 1
+  },
+  "lost_location_counts": {
+    "粤海校区·图书馆": 1,
+    "丽湖校区·食堂": 1,
+    "粤海校区·运动场": 1
+  },
+  "lost_period_counts": {
+    "凌晨（00-06）": 0,
+    "上午（06-12）": 1,
+    "下午（12-18）": 1,
+    "晚间（18-24）": 1
+  },
+  "daily_lost_counts": {
+    "2026-11-20": 1,
+    "2026-11-24": 1,
+    "2026-11-25": 1
+  },
+  "found_status_counts": {
+    "returned": 2,
+    "open": 2
+  },
+  "return_stats": {
+    "found_total": 4,
+    "returned_found_count": 2,
+    "return_rate_percent": 50.0,
+    "lost_total": 3,
+    "lost_recovered_count": 1,
+    "lost_recovery_rate_percent": 33.33,
+    "average_recovery_hours": 19.0,
+    "average_recovery_days": 0.79,
+    "valid_recovery_samples": 2,
+    "missing_recovery_time_count": 0,
+    "basis": "归还率 = 已归还拾物数 ÷ 拾物记录总数"
+  },
+  "match_stats": {
+    "notification_count": 1,
+    "high_score_threshold": 85,
+    "high_score_count": 1,
+    "pending_review_count": 1,
+    "unique_lost_count": 1,
+    "unique_found_count": 1,
+    "note": "候选匹配通知与分数不代表物品归属已确认，最终须人工核验。"
+  },
+  "data_quality": {
+    "missing_event_time": 0,
+    "missing_recovery_time": 0
+  },
+  "suggestions": [
+    "失物类别分布较分散且样本量小，暂不判断主要失物类别，建议继续积累登记数据。",
+    "失物地点分布较分散且样本量小，暂不判断高发地点，建议继续积累登记数据。",
+    "各时段失物数量接近且样本量小，暂不判断高发时段。",
+    "当前拾物归还率为 50.00%，仍有提升空间，建议对高分候选及时安排人工核查。",
+    "已有 1 条高分候选匹配（≥85 分）等待人工核查，建议优先处理，但不得仅凭分数确认归属。"
+  ],
+  "limitations": [
+    "本报告使用明确标注的模拟数据，仅用于功能验证，不代表深圳大学真实失物情况。",
+    "失物样本仅 3 条，类别、地点和时段分布可能不稳定。",
+    "匹配通知和辅助验证分数只用于候选排序，均不代表物品归属已确认。"
+  ],
+  "chart_path": "reports/mock_analysis_report.png",
+  "chart_paths": {
+    "categories": "reports/mock_analysis_report_categories.png",
+    "locations": "reports/mock_analysis_report_locations.png",
+    "daily": "reports/mock_analysis_report_daily.png",
+    "returns": "reports/mock_analysis_report_returns.png",
+    "campuses": "reports/mock_analysis_report_campuses.png"
+  },
+  "markdown_path": "reports/mock_analysis_report.md",
+  "note": "统计基于当前本地数据；测试模式仅包含明确标注的模拟数据，不代表深圳大学真实情况。"
+}

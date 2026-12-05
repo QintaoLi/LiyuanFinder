@@ -1,0 +1,320 @@
+{
+  "report_name": "match_algorithm_report",
+  "generated_at": "2026-11-26T22:26:05",
+  "data_label": "模拟数据-非真实师生信息",
+  "algorithm": {
+    "type": "deterministic_rule_based",
+    "semantic_model": "字符级相似度（Jaccard二元组+编辑距离），不是Embedding语义模型",
+    "weights": {
+      "category": 0.3,
+      "color": 0.15,
+      "location": 0.2,
+      "time": 0.15,
+      "brand": 0.1,
+      "description": 0.1
+    },
+    "weight_groups": {
+      "物品类别": 0.3,
+      "颜色": 0.15,
+      "地点": 0.2,
+      "时间": 0.15,
+      "品牌及外观描述": 0.2
+    },
+    "location_subweights": {
+      "campus": 0.4,
+      "zone": 0.2,
+      "building": 0.3,
+      "floor": 0.1
+    },
+    "time_similarity_formula": "exp(-delta_t / 72)，delta_t 单位为小时",
+    "time_decay_hours": 72.0,
+    "time_conflict_hours": 2.0,
+    "min_effective_weight": 0.6,
+    "missing_info_policy": "缺失维度按有效权重重新归一化；有效权重<0.60标记信息不足",
+    "baseline_algorithm": "关键词字面命中率，用于对比实验（algorithm: baseline / both）"
+  },
+  "unit_tests": {
+    "command": "python -m unittest tests.test_match_items -v",
+    "status": "OK",
+    "total": 15,
+    "exit_code": 0,
+    "output": "test_baseline_keyword_algorithm (tests.test_match_items.MatchItemsAlgorithmTests.test_baseline_keyword_algorithm) ... ok\ntest_color_mismatch (tests.test_match_items.MatchItemsAlgorithmTests.test_color_mismatch) ... ok\ntest_complete_match (tests.test_match_items.MatchItemsAlgorithmTests.test_complete_match) ... ok\ntest_cross_campus (tests.test_match_items.MatchItemsAlgorithmTests.test_cross_campus) ... ok\ntest_fuzzy_time_range_compatibility (tests.test_match_items.MatchItemsAlgorithmTests.test_fuzzy_time_range_compatibility) ... ok\ntest_location_mismatch (tests.test_match_items.MatchItemsAlgorithmTests.test_location_mismatch) ... ok\ntest_location_zone_and_floor (tests.test_match_items.MatchItemsAlgorithmTests.test_location_zone_and_floor) ... ok\ntest_missing_information_flagged (tests.test_match_items.MatchItemsAlgorithmTests.test_missing_information_flagged) ... ok\ntest_no_match_result (tests.test_match_items.MatchItemsAlgorithmTests.test_no_match_result) ... ok\ntest_public_info_only (tests.test_match_items.MatchItemsAlgorithmTests.test_public_info_only) ... ok\ntest_returned_item_filtered (tests.test_match_items.MatchItemsAlgorithmTests.test_returned_item_filtered) ... ok\ntest_synonym_description (tests.test_match_items.MatchItemsAlgorithmTests.test_synonym_description) ... ok\ntest_time_conflict_excluded (tests.test_match_items.MatchItemsAlgorithmTests.test_time_conflict_excluded) ... ok\ntest_time_decay_values (tests.test_match_items.MatchItemsAlgorithmTests.test_time_decay_values) ... ok\ntest_top3_sorted_desc (tests.test_match_items.MatchItemsAlgorithmTests.test_top3_sorted_desc) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.502s\n\nOK"
+  },
+  "scenarios": {
+    "完全匹配": {
+      "candidate_count": 1,
+      "top": {
+        "id": "F900001",
+        "score": 99.86,
+        "match_level": "high",
+        "match_level_label": "高度匹配",
+        "effective_weight": 1.0,
+        "information_sufficient": true,
+        "breakdown": {
+          "category": 1.0,
+          "color": 1.0,
+          "location": 1.0,
+          "brand": 1.0,
+          "description": 1.0,
+          "time": 0.9908
+        },
+        "match_reasons": [
+          "物品类别一致：电子产品/手机",
+          "颜色一致：黑色 ≈ 黑色（标准化后同为黑色）",
+          "地点一致：粤海校区·图书馆",
+          "品牌一致：Apple",
+          "描述高度相似（字符相似度 1.0）",
+          "时间吻合：拾取晚于丢失约 0.7 小时（exp(-Δt/72)=0.9908）"
+        ]
+      },
+      "both": {
+        "candidate_count": 1,
+        "top": {
+          "id": "F900001",
+          "score": 99.86,
+          "match_level": "high",
+          "match_level_label": "高度匹配",
+          "effective_weight": 1.0,
+          "information_sufficient": true,
+          "breakdown": {
+            "category": 1.0,
+            "color": 1.0,
+            "location": 1.0,
+            "brand": 1.0,
+            "description": 1.0,
+            "time": 0.9908
+          },
+          "match_reasons": [
+            "物品类别一致：电子产品/手机",
+            "颜色一致：黑色 ≈ 黑色（标准化后同为黑色）",
+            "地点一致：粤海校区·图书馆",
+            "品牌一致：Apple",
+            "描述高度相似（字符相似度 1.0）",
+            "时间吻合：拾取晚于丢失约 0.7 小时（exp(-Δt/72)=0.9908）"
+          ]
+        }
+      }
+    },
+    "同义词描述": {
+      "candidate_count": 1,
+      "top": {
+        "id": "F900001",
+        "score": 93.93,
+        "match_level": "high",
+        "match_level_label": "高度匹配",
+        "effective_weight": 1.0,
+        "information_sufficient": true,
+        "breakdown": {
+          "category": 1.0,
+          "color": 1.0,
+          "location": 1.0,
+          "brand": 1.0,
+          "description": 0.4063,
+          "time": 0.9908
+        },
+        "match_reasons": [
+          "物品类别一致：电子产品/手机",
+          "颜色一致：黑 ≈ 黑色（标准化后同为黑色）",
+          "地点一致：粤海校区·图书馆",
+          "品牌一致：Apple",
+          "描述部分相似（字符相似度 0.4063）",
+          "时间吻合：拾取晚于丢失约 0.7 小时（exp(-Δt/72)=0.9908）"
+        ]
+      },
+      "基准关键词得分": 52.17
+    },
+    "颜色不同": {
+      "candidate_count": 1,
+      "top": {
+        "id": "F900001",
+        "score": 84.86,
+        "match_level": "possible",
+        "match_level_label": "可能匹配",
+        "effective_weight": 1.0,
+        "information_sufficient": true,
+        "breakdown": {
+          "category": 1.0,
+          "color": 0.0,
+          "location": 1.0,
+          "brand": 1.0,
+          "description": 1.0,
+          "time": 0.9908
+        },
+        "match_reasons": [
+          "物品类别一致：电子产品/手机",
+          "颜色不一致：黑色 vs 红色",
+          "地点一致：粤海校区·图书馆",
+          "品牌一致：Apple",
+          "描述高度相似（字符相似度 1.0）",
+          "时间吻合：拾取晚于丢失约 0.7 小时（exp(-Δt/72)=0.9908）"
+        ]
+      }
+    },
+    "地点不同": {
+      "candidate_count": 1,
+      "top": {
+        "id": "F900001",
+        "score": 91.29,
+        "match_level": "high",
+        "match_level_label": "高度匹配",
+        "effective_weight": 1.0,
+        "information_sufficient": true,
+        "breakdown": {
+          "category": 1.0,
+          "color": 1.0,
+          "location": 0.5714,
+          "brand": 1.0,
+          "description": 1.0,
+          "time": 0.9908
+        },
+        "match_reasons": [
+          "物品类别一致：电子产品/手机",
+          "颜色一致：黑色 ≈ 黑色（标准化后同为黑色）",
+          "地点部分一致：粤海校区（相似度 0.5714）",
+          "品牌一致：Apple",
+          "描述高度相似（字符相似度 1.0）",
+          "时间吻合：拾取晚于丢失约 0.7 小时（exp(-Δt/72)=0.9908）"
+        ]
+      }
+    },
+    "跨校区匹配": {
+      "candidate_count": 1,
+      "top": {
+        "id": "F900001",
+        "score": 79.86,
+        "match_level": "possible",
+        "match_level_label": "可能匹配",
+        "effective_weight": 1.0,
+        "information_sufficient": true,
+        "breakdown": {
+          "category": 1.0,
+          "color": 1.0,
+          "location": 0.0,
+          "brand": 1.0,
+          "description": 1.0,
+          "time": 0.9908
+        },
+        "match_reasons": [
+          "物品类别一致：电子产品/手机",
+          "颜色一致：黑色 ≈ 黑色（标准化后同为黑色）",
+          "跨校区：粤海校区 vs 丽湖校区，地点相似度记 0",
+          "品牌一致：Apple",
+          "描述高度相似（字符相似度 1.0）",
+          "时间吻合：拾取晚于丢失约 0.7 小时（exp(-Δt/72)=0.9908）"
+        ]
+      }
+    },
+    "时间冲突": {
+      "candidate_count": 0,
+      "excluded_by_time_conflict": 1,
+      "calculate_match": {
+        "excluded": true,
+        "score": 0.0,
+        "exclusion_reason": "拾取时间明显早于丢失时间"
+      }
+    },
+    "信息缺失": {
+      "candidate_count": 1,
+      "top": {
+        "id": "F900001",
+        "score": 79.69,
+        "match_level": "insufficient_information",
+        "match_level_label": "信息不足，不推荐判定为高度匹配",
+        "effective_weight": 0.45,
+        "information_sufficient": false,
+        "breakdown": {
+          "category": 0.7,
+          "time": 0.9908
+        },
+        "match_reasons": [
+          "大类一致：电子产品（子类别不完整）",
+          "时间吻合：拾取晚于丢失约 0.7 小时（exp(-Δt/72)=0.9908）",
+          "缺失维度：颜色、地点、品牌、描述（已按有效权重 0.45 重新归一化）",
+          "信息不足：有效权重 0.45 低于 0.6，不推荐判定为高度匹配"
+        ]
+      },
+      "说明": "仅提供类别与时间，有效权重 0.45 < 0.60，标记信息不足"
+    },
+    "无匹配结果": {
+      "candidate_count": 0,
+      "top": null
+    },
+    "已归还物品过滤": {
+      "candidate_count": 1,
+      "excluded_by_status": 1,
+      "候选编号": [
+        "F900001"
+      ]
+    },
+    "时间衰减曲线": [
+      {
+        "delta_hours": 0,
+        "similarity": 1.0,
+        "exp公式值": 1.0
+      },
+      {
+        "delta_hours": 6,
+        "similarity": 0.92,
+        "exp公式值": 0.92
+      },
+      {
+        "delta_hours": 24,
+        "similarity": 0.7165,
+        "exp公式值": 0.7165
+      },
+      {
+        "delta_hours": 72,
+        "similarity": 0.3679,
+        "exp公式值": 0.3679
+      },
+      {
+        "delta_hours": 168,
+        "similarity": 0.097,
+        "exp公式值": 0.097
+      },
+      {
+        "delta_hours": 336,
+        "similarity": 0.0094,
+        "exp公式值": 0.0094
+      }
+    ],
+    "模糊时间范围": {
+      "丢失区间": "2026-11-25 14:00 ~ 18:00",
+      "拾取16:30（区间内）": {
+        "excluded": false,
+        "time_similarity": 1.0
+      },
+      "拾取11:00（明确早于区间）": {
+        "excluded": true,
+        "time_similarity": 0.0
+      }
+    },
+    "Top-3截断": {
+      "候选池": 5,
+      "返回": 3,
+      "排序得分": [
+        99.86,
+        99.86,
+        99.86
+      ],
+      "加权vs基准": [
+        {
+          "id": "F900001",
+          "weighted": 99.86,
+          "baseline": 94.44
+        },
+        {
+          "id": "F900002",
+          "weighted": 99.86,
+          "baseline": 94.44
+        },
+        {
+          "id": "F900003",
+          "weighted": 99.86,
+          "baseline": 94.44
+        }
+      ]
+    }
+  },
+  "ownership_determination": "not_determined"
+}

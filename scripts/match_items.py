@@ -16,7 +16,7 @@
 综合权重：类别 0.30 / 颜色 0.15 / 地点 0.20 / 时间 0.15 / 品牌及描述 0.20；
 双方均有图片时额外加入 CLIP 图片相似度 0.10（总权重 1.10 归一化），
 任一方缺图时图片维度不参与且不降低其他维度的有效权重。
-非图片维度固定使用全部非图片权重作分母；证据覆盖率低于 0.60 时标记信息不足，
+缺失维度时按有效权重重新归一化；有效权重低于 0.60 时标记信息不足，
 不推荐判定为高度匹配。另附基准关键词匹配算法（baseline）供对比实验。
 """
 from __future__ import annotations
@@ -737,7 +737,7 @@ def calculate_match(lost: dict, found: dict, weights: dict | None = None,
         if name != "image" and name not in raw
     ]
     if missing_dimensions:
-        reasons.append(f"缺失维度：{'、'.join(missing_dimensions)}（未贡献分值；证据覆盖率 {effective_weight:.0%}）")
+        reasons.append(f"缺失维度：{'、'.join(missing_dimensions)}（已按有效权重 {effective_weight} 重新归一化）")
     if image_detail is not None:
         reasons.append(f"图片维度不可用：{image_detail['reason']}")
     if effective_weight < MIN_EFFECTIVE_WEIGHT:
@@ -940,7 +940,7 @@ def match_items(payload: dict) -> dict:
         "weight_config": weight_config,
         "image_similarity_available": image_similarity_available(),
         "algorithm_notes": {
-            "weighted": "六维度加权评分（类别/颜色/地点/时间/品牌及描述/图片），缺失的非图片维度未贡献分值，分母保留其权重；描述维度优先使用 Embedding 语义模型，图片维度使用 CLIP",
+            "weighted": "六维度加权评分（类别/颜色/地点/时间/品牌及描述/图片），缺失维度按有效权重重新归一化；描述维度优先使用 Embedding 语义模型，图片维度使用 CLIP",
             "baseline": "关键词字面命中率基准，用于对比实验",
             "semantic_model": SEMANTIC_MODEL_NOTE,
             "adaptive": "按目标物品类别选择差异化权重（knowledge/matching_weights.json）；缺失或损坏图片时图片维度不参与，不按相似度 0 计算",

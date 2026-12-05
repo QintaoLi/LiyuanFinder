@@ -1,18 +1,5 @@
 # 荔园寻物通（LiyuanFinder）
 
-## 课堂重构版
-
-基于红白主题 React 前端与 FastAPI，同一地址提供演示和 API。Windows 进入项目目录后运行：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\start_local.ps1
-```
-
-打开 <http://127.0.0.1:8000/>，点击「开始 AirPods 演示」。首次启动安装依赖并构建前端，之后可加 `-SkipBuild` 直接启动。使用 `-Normal` 关闭演示写入。部署和完整实现说明见工作区的 [成果索引](../Deliverables/00_成果索引.md) 与 [项目交接](../Deliverables/PROJECT_HANDOVER.md)。
-
-下文保留原项目的 CLI、Streamlit 及历史算法资料。
-
-
 面向深圳大学粤海校区、丽湖校区师生的**校园失物招领智能体核心程序**。项目使用确定性自然语言规则、多维加权匹配；业务数据存储在 SQLite，文本语义与图片理解由 DeepSeek API 承担，本地不运行大模型。
 
 > 所有随项目提供的物品、人物别名、验证答案均为模拟数据并明确标注。匹配结果不构成归属认定，实际归还必须由工作人员线下确认。
