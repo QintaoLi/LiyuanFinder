@@ -407,6 +407,27 @@ def describe_image(image_path: str, prompt: str = "") -> str:
     return (message.get("content") or "").strip()
 
 
+def translate_public_text(text: str, target_lang: str = "en") -> str:
+    """将公开物品描述/交接地点翻译为英文或中文（不接收任何私密字段，强制脱敏）。"""
+    clean = _strip_pii(str(text or "").strip())[:1000]
+    if not clean:
+        return ""
+    if target_lang == "en":
+        sys_prompt = (
+            "You translate short Shenzhen University campus lost-and-found public item descriptions "
+            "into natural, concise English. Keep proper names clear (e.g., Yuehai Campus, Lihu Campus, "
+            "Huidian Building / North Library, Qiming Building). Output ONLY the English translation with no notes."
+        )
+    else:
+        sys_prompt = "你是校园失物招领翻译助手，请将公开物品描述准确、简洁地翻译为中文，只输出译文。"
+    messages = [
+        {"role": "system", "content": sys_prompt},
+        {"role": "user", "content": clean},
+    ]
+    message = _chat(messages, max_tokens=400, thinking=False)
+    return (message.get("content") or "").strip()
+
+
 def usage() -> dict:
     with _call_lock:
         return dict(_usage)
