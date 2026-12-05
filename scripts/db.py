@@ -94,6 +94,11 @@ def connect(db_path: Path | str | None = None) -> sqlite3.Connection:
     conn.execute("PRAGMA busy_timeout=%d" % _BUSY_TIMEOUT_MS)
     conn.execute("PRAGMA foreign_keys=ON")
     conn.execute("PRAGMA synchronous=NORMAL")
+    try:
+        _initialize_schema(conn)
+    except Exception:
+        conn.close()
+        raise
     conns[key] = conn
     return conn
 
@@ -132,8 +137,11 @@ def _schema() -> str:
 
 
 def init_db(db_path: Path | str | None = None) -> None:
-    """建表（幂等），并写入 schema 元信息。"""
-    conn = connect(db_path)
+    """按需创建库并幂等建表。"""
+    connect(db_path)
+
+
+def _initialize_schema(conn: sqlite3.Connection) -> None:
     with conn:
         for statement in _schema().split("; "):
             conn.execute(statement)
@@ -141,7 +149,7 @@ def init_db(db_path: Path | str | None = None) -> None:
             "CREATE TABLE IF NOT EXISTS _meta (k TEXT PRIMARY KEY, v TEXT)"
         )
         conn.execute(
-            "INSERT OR REPLACE INTO _meta (k, v) VALUES ('schema_version', '1')"
+            "INSERT OR IGNORE INTO _meta (k, v) VALUES ('schema_version', '1')"
         )
 
 

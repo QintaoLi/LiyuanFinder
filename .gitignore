@@ -2,6 +2,9 @@
 .env
 .env.*
 !.env.example
+!.env.nas.example
+keys.txt
+nas-backups/
 
 # Python 虚拟环境和缓存
 .venv/
@@ -81,6 +84,11 @@ build/
 dist/
 *.egg-info/
 
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
 # 测试覆盖率文件
 .coverage
 .coverage.*
@@ -98,3 +106,24 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# GitHub 上传前审查补充
+*.key
+*.jks
+*.keystore
+.envrc
+.envrc.*
+/images/*
+!/images/.gitkeep
+/tests/data/*
+!/tests/data/campus_graph_mock.json
+/baseline/
+/reports/*
+!/reports/experiment_results.json
+!/reports/experiment_report.md
+!/reports/experiments/
+/reports/experiments/*
+!/reports/experiments/report.md
+!/reports/experiments/figures/
+*.tmp
+~$*
